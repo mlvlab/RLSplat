@@ -1,107 +1,642 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f8f8f6">
-    <meta name="description" content="RLSplat: Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting">
-    <title>RLSplat</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --ink: #202522;
-        --muted: #66716a;
-        --green: #315f4b;
-        --paper: #f8f8f6;
-        --line: #dfe5df;
-      }
-      * { box-sizing: border-box; }
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 32px 20px;
-        background: radial-gradient(ellipse at 50% 0%, #e8eee8 0, var(--paper) 58%);
-        color: var(--ink);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      }
-      main { width: min(760px, 100%); text-align: center; }
-      .mark {
-        display: inline-grid;
-        width: 54px;
-        height: 54px;
-        place-items: center;
-        margin-bottom: 24px;
-        border: 1px solid #c8d5cb;
-        border-radius: 18px;
-        background: #edf3ed;
-        color: var(--green);
-        font-size: 25px;
-        font-weight: 700;
-      }
-      .eyebrow {
-        margin: 0 0 14px;
-        color: var(--green);
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: .16em;
-        text-transform: uppercase;
-      }
-      h1 { margin: 0; font-size: clamp(48px, 9vw, 76px); letter-spacing: -.065em; line-height: 1; }
-      .subtitle {
-        max-width: 650px;
-        margin: 23px auto 0;
-        color: #46514a;
-        font-size: clamp(18px, 3vw, 23px);
-        line-height: 1.5;
-        text-wrap: balance;
-      }
-      .authors { margin: 18px 0 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
-      .rule { width: 52px; height: 1px; margin: 34px auto; background: #b8c5ba; }
-      .notice {
-        display: inline-block;
-        padding: 17px 24px;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: rgb(255 255 255 / 68%);
-        color: #526058;
-        font-size: 15px;
-        line-height: 1.6;
-      }
-      .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
-      .links a {
-        min-width: 132px;
-        padding: 12px 18px;
-        border: 1px solid #cbd5cc;
-        border-radius: 999px;
-        color: var(--ink);
-        font-size: 14px;
-        font-weight: 650;
-        text-decoration: none;
-        transition: background .15s ease, border-color .15s ease, transform .15s ease;
-      }
-      .links a:first-child { border-color: var(--green); background: var(--green); color: white; }
-      .links a:hover { transform: translateY(-1px); border-color: var(--green); background: #edf3ed; color: var(--green); }
-      .links a:first-child:hover { background: #274c3b; color: white; }
-      footer { margin-top: 54px; color: #89928b; font-size: 12px; }
-      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
-    </style>
-  </head>
-  <body>
-    <main>
-      <div class="mark" aria-hidden="true">R</div>
-      <p class="eyebrow">Feed-forward 3D Gaussian Splatting</p>
-      <h1>RLSplat</h1>
-      <p class="subtitle">Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting</p>
-      <p class="authors">Injae Kim · Minseok Joo · Jihwan Park · Sehyung Kim · Minseong Bae · Hyunwoo J. Kim</p>
-      <div class="rule" aria-hidden="true"></div>
-      <div class="notice">Project page coming soon.<br>More details and materials will be available here shortly.</div>
-      <nav class="links" aria-label="Project links">
-        <a href="https://arxiv.org/abs/2610.27712">Read the paper ↗</a>
-        <a href="https://github.com/mlvlab/RLSplat">View the code ↗</a>
-      </nav>
-      <footer>© RLSplat</footer>
-    </main>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RLSplat: Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting</title>
+<script>(function(){var t;try{t=localStorage.getItem("rlsplat-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})();</script>
+<meta name="description" content="RLSplat: Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting. Inference latency and peak memory fall linearly with the Gaussian budget.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1512'/%3E%3Crect x='6' y='19' width='20' height='5' rx='2.5' fill='%23ffffff' fill-opacity='.18'/%3E%3Crect x='6' y='19' width='8' height='5' rx='2.5' fill='%23b8f259'/%3E%3Ccircle cx='14' cy='12' r='4' fill='%23b8f259'/%3E%3C/svg%3E">
+<style>
+/* Layout idea: the teaser's dark sheet, read in two chapters named after the two meanings of RL; raised panels wherever the visitor measures something. */
+@font-face{font-family:"Instrument Sans";src:url("assets/fonts/instrument-sans-latin-wdth-normal.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+:root{color-scheme:dark;--paper:#100F0F;--ink:#EDEDE6;--muted:#9C9D96;--line:#292B28;--link:#B8F259;--figure:#F1F4EE;--console:#191D1A;
+  --c-ink:#E9EDE4;--c-muted:#93A096;--c-line:rgba(255,255,255,.12);--ours:#B8F259;--base:#A5A8A0;--warn:#FF6B66;
+  --panel:#191D1A;--rl:#B8F259;--tagbg:#B8F259;--c-track:rgba(255,255,255,.14);
+  --sans:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif}
+/* Light theme: white sheet, pale panels, dark green wherever the accent is text or a line; lime stays on the tags. */
+:root[data-theme="light"]{color-scheme:light;--paper:#FFFFFF;--ink:#131512;--muted:#5D615A;--line:#DFE1D9;--link:#467300;--rl:#5A9400;--figure:#FFFFFF;--panel:#EFF1E9;
+  --console:#F1F3EB;--c-ink:#131512;--c-muted:#5D615A;--c-line:rgba(0,0,0,.16);--c-track:rgba(0,0,0,.12);--ours:#447000;--base:#63665F;--warn:#C62B25}
+.rl{color:var(--rl)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);font-variant-numeric:tabular-nums}
+a{color:var(--link);text-underline-offset:.18em}
+img,video{max-width:100%;height:auto;display:block}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font-weight:650;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.sec{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
+.sec > .lede{margin:14px 0 28px;color:var(--muted);max-width:64ch}
+.cap{color:var(--muted);font-size:15px;margin:12px 0 0;max-width:84ch}
+.ctl{display:grid;gap:8px}
+.ctl > span{color:var(--muted);font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--c-line);border-radius:999px;padding:3px;gap:2px;width:max-content;max-width:100%}
+.seg button{background:none;border:0;color:var(--c-muted);font:inherit;font-size:15px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--c-ink);color:var(--console);font-weight:650}
+.seg button:focus-visible{outline:3px solid var(--ours);outline-offset:2px}
+.seg.paper{border-color:var(--line)}
+.seg.paper button{color:var(--muted)}
+.seg.paper button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg.paper button:focus-visible{outline-color:var(--link)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;font-size:15px}
+.top a{text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top nav{display:flex;gap:22px}
+.lab{display:block;line-height:0}
+.lab img{height:38px;width:auto}
+:root[data-theme="light"] .lab img{filter:invert(1)}
+.top nav{align-items:center}
+.theme{display:grid;place-items:center;width:34px;height:34px;margin:-7px -7px -7px 0;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
+.theme:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.venue{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--tagbg);color:#0C120E;font-weight:700;font-size:15.5px;line-height:1.5}
+</style>
+<header class="wrap top">
+  <a class="lab" href="https://mlv.kaist.ac.kr/" aria-label="Machine Learning and Vision Lab, KAIST"><img src="assets/mlv_logo.png" width="954" height="318" alt="MLV: Machine Learning and Vision Lab"></a>
+  <nav aria-label="Paper links">
+    <a href="https://arxiv.org/abs/2610.27712">Paper</a>
+    <a href="https://github.com/mlvlab/RLSplat">Code</a>
+    <a href="#cite">Cite</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2.4a7.6 7.6 0 0 1 0 15.2z" fill="currentColor"/></svg></button>
+  </nav>
+</header>
+
+<style>
+.hero{padding-block:clamp(20px,4vw,48px) clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(76px,17vw,208px);font-stretch:75%;font-weight:700;line-height:.9;letter-spacing:-.035em;margin:0 0 0 -.04em;padding-bottom:.07em}
+.hero .title{font-size:clamp(21px,2.7vw,32px);line-height:1.22;font-weight:500;letter-spacing:-.01em;margin:12px 0 0;max-width:26ch;text-wrap:balance}
+.means{display:flex;flex-wrap:wrap;gap:18px clamp(28px,6vw,72px);margin:30px 0 0}
+.means a{display:grid;gap:2px;text-decoration:none;color:var(--ink)}
+.means b{font-size:clamp(24px,3vw,34px);font-weight:650;letter-spacing:-.012em;line-height:1.15}
+.means span span,.means a > span{color:var(--muted);font-size:17px}
+.means b span{color:var(--rl);font-size:inherit}
+.means a:hover b{text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:.16em}
+.spec{margin:32px 0 0;border-top:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:9.5rem 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--muted);font-size:15px;padding-top:2px}
+.spec dd{margin:0}
+.spec sup{font-size:.68em;color:var(--muted);margin-left:1px}
+.spec a{color:inherit;text-decoration-color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;line-height:1.2}
+.btn:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:color-mix(in srgb,var(--ink) 86%,var(--paper))}
+@media (max-width:560px){.spec div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="wrap hero">
+  <h1><span class="rl">RL</span>Splat</h1>
+  <p class="title">Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting</p>
+  <div class="means">
+    <a href="#resource-linear"><b><span class="rl">R</span>esource-<span class="rl">L</span>inear</b><span>what the budget costs</span></a>
+    <a href="#reinforcement-learning"><b><span class="rl">R</span>einforcement <span class="rl">L</span>earning</b><span>where the budget goes</span></a>
+  </div>
+  <dl class="spec">
+    <div><dt>Authors</dt><dd><a href="https://k-nowing.github.io/">Injae Kim</a><sup>1</sup>, <a href="https://zoomkinseok.github.io/">Minseok Joo</a><sup>2</sup>, <a href="https://jihwanp.github.io/">Jihwan Park</a><sup>1</sup>, <a href="mailto:shkim129@korea.ac.kr">Sehyung Kim</a><sup>2</sup>, <a href="https://kylebae1017.github.io/">Minseong Bae</a><sup>1</sup>, <a href="https://scholar.google.com/citations?hl=en&amp;user=LfBoJt8AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Hyunwoo J. Kim</a><sup>1*</sup></dd></div>
+    <div><dt>Affiliations</dt><dd><sup>1</sup>KAIST &nbsp; <sup>2</sup>Korea University &nbsp; <span style="color:var(--muted)"><sup>*</sup>corresponding author</span></dd></div>
+    <div><dt>Accepted to</dt><dd><span class="venue">ICLR 2027</span></dd></div>
+  </dl>
+  <p class="actions">
+    <a class="btn primary" href="https://arxiv.org/abs/2610.27712">Read the paper</a>
+    <a class="btn" href="https://github.com/mlvlab/RLSplat">Get the code</a>
+    <a class="btn" href="#resource-linear">Try the budget slider</a>
+  </p>
+</section>
+
+<style>
+.screen{background:var(--paper);border-radius:18px;overflow:hidden}
+:root[data-theme="light"] .screen{border:1px solid var(--line)}
+.screen video{width:100%;aspect-ratio:16/9;background:var(--paper)}
+.summary{font-size:clamp(19px,2vw,23px);line-height:1.5;max-width:58ch;margin:clamp(28px,4vw,44px) 0 clamp(48px,7vw,88px)}
+</style>
+<section class="wrap" aria-label="Teaser video">
+  <div class="screen">
+    <video id="teaser" data-dark="assets/teaser.mp4" data-light="assets/teaser_light.mp4" data-poster-dark="assets/teaser_poster.jpg" data-poster-light="assets/teaser_poster_light.jpg" controls autoplay muted loop playsinline preload="metadata" aria-label="A one-minute silent overview of RLSplat"></video>
+  </div>
+  <p class="summary">Budget-controllable feed-forward 3DGS lets you choose how many Gaussians a scene gets, yet inference has cost the same whatever you chose. RLSplat generates only the Gaussians you ask for, so latency and peak memory fall linearly with the budget.</p>
+</section>
+
+<style>
+.chap{padding-block:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
+.chap h2{font-size:clamp(44px,8.4vw,104px);font-stretch:75%;font-weight:700;line-height:.95;letter-spacing:-.03em}
+.chap p{margin:10px 0 0;color:var(--muted);font-size:clamp(19px,2.2vw,26px)}
+.chap + .sec{border-top:0;padding-top:clamp(28px,4vw,44px)}
+.sec h3.t{font-size:clamp(24px,2.8vw,32px);line-height:1.15;letter-spacing:-.012em;font-weight:650;margin:0;text-wrap:balance}
+.note{max-width:66ch;margin:22px 0 0}
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin:26px 0 0;padding:0;list-style:none;max-width:860px}
+.loop li{position:relative;background:var(--panel);border-radius:12px;padding:14px 16px;text-align:center;font-weight:600}
+.loop li + li::before{content:"";position:absolute;left:-34px;top:50%;width:22px;height:2px;background:var(--muted)}
+.loop li + li::after{content:"";position:absolute;left:-18px;top:50%;width:8px;height:8px;margin-top:-4px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg)}
+.back{position:relative;max-width:860px;height:26px;margin:6px 16.6% 0;border:2px solid var(--link);border-top:0;border-radius:0 0 10px 10px}
+.back::before{content:"";position:absolute;left:-6px;top:-2px;width:8px;height:8px;border-top:2px solid var(--link);border-left:2px solid var(--link);transform:rotate(45deg)}
+.back span{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);background:var(--paper);padding:0 12px;color:var(--link);font-weight:650;white-space:nowrap}
+.loopwrap{max-width:860px}
+@media (max-width:700px){.loop{grid-template-columns:1fr;gap:30px}.loop li + li::before{left:50%;top:-22px;width:2px;height:14px;margin-left:-1px}.loop li + li::after{left:50%;top:-14px;margin:0 0 0 -4px;transform:rotate(135deg)}.back{height:auto;border:0;margin:14px 0 0}.back::before{display:none}.back span{position:static;transform:none;padding:0;display:block}}
+</style>
+<div class="wrap chap" id="resource-linear">
+  <h2><span class="rl">R</span>esource-<span class="rl">L</span>inear</h2>
+  <p>What the budget costs</p>
+</div>
+
+<style>
+.console{background:var(--console);color:var(--c-ink);border-radius:22px;padding:clamp(18px,3vw,32px);display:grid;gap:clamp(18px,2.4vw,28px)}
+.c-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 24px}
+.c-top label{color:var(--c-muted)}
+.c-top output{font-size:clamp(36px,5vw,56px);font-weight:700;font-stretch:80%;line-height:1;min-width:3.2ch;text-align:right}
+.slide{min-width:0}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:transparent;cursor:pointer;display:block}
+.rng::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--c-ink) var(--fill,50%),var(--c-track) var(--fill,50%))}
+.rng::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--c-ink) var(--fill,50%),var(--c-track) var(--fill,50%))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--c-ink);border:0;margin-top:-11px}
+.rng::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--c-ink);border:0}
+.rng:focus-visible{outline:3px solid var(--ours);outline-offset:4px;border-radius:8px}
+.stops{display:flex;justify-content:space-between;margin-top:2px}
+.stops button{background:none;border:0;color:var(--c-muted);font:inherit;font-size:15px;padding:4px 2px;cursor:pointer;min-width:30px}
+.stops button[aria-pressed="true"]{color:var(--c-ink);font-weight:650}
+.stops button:focus-visible{outline:3px solid var(--ours);outline-offset:2px}
+.c-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.12fr);gap:clamp(14px,2vw,24px);align-items:start}
+.tile{margin:0;min-width:0}
+.tile .pic{position:relative;border-radius:12px;overflow:hidden;background:#1b231e}
+.tile img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;padding:5px 11px;border-radius:8px;background:rgba(8,10,9,.78);color:#fff;font-weight:650;font-size:15px;line-height:1.25}
+.tag small{font-weight:400;font-size:.86em;opacity:.85}
+.tag.ours{background:var(--tagbg);color:#0C120E}
+.meter{margin-top:14px;display:grid;gap:12px}
+.meter div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 10px}
+.meter span{color:var(--c-muted);font-size:14.5px}
+.meter b{font-size:clamp(20px,2.4vw,28px);font-weight:700;line-height:1.1}
+.meter i{grid-column:1/-1;height:10px;border-radius:5px;background:var(--c-track);overflow:hidden;display:block}
+.meter i::after{content:"";display:block;height:100%;width:var(--w,100%);border-radius:5px;background:var(--base);transition:width .35s ease}
+.ours .meter b{color:var(--ours)}
+.ours .meter i::after{background:var(--ours)}
+.base .meter b{color:var(--base)}
+.plot{min-width:0}
+.plot svg{width:100%;height:auto;display:block;margin-top:10px;overflow:visible}
+.plot text{font:500 13px var(--sans);fill:var(--c-muted)}
+.plot .grid{stroke:var(--c-track);stroke-width:1}
+.plot .bline{stroke:var(--base);stroke-width:2.5;stroke-dasharray:7 6;fill:none}
+.plot .oline{stroke:var(--ours);stroke-width:3;fill:none;stroke-linejoin:round}
+.plot .dot{fill:var(--console);stroke:var(--ours);stroke-width:2.5}
+.plot .now{fill:var(--ours);stroke:var(--console);stroke-width:3}
+.plot .lb{fill:var(--base);font-weight:650}
+.plot .lo{fill:var(--ours);font-weight:700;font-size:15px;paint-order:stroke;stroke:var(--console);stroke-width:6px;stroke-linejoin:round}
+.readout{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:62ch;text-wrap:pretty}
+.readout b{color:var(--ours);font-weight:650}
+@media (max-width:900px){.c-main{grid-template-columns:1fr 1fr}.plot{grid-column:1/-1}}
+@media (max-width:520px){.c-top{grid-template-columns:1fr auto}.c-top label{grid-column:1}.c-top output{grid-column:2;grid-row:1}.slide{grid-column:1/-1}.tag{font-size:13px;top:7px;left:7px;padding:4px 8px}}
+</style>
+<section class="wrap sec" id="budget">
+  <h3 class="t">Set the budget and the cost follows</h3>
+  <p class="lede">Drag the slider. RLSplat's memory and time move with the budget. The baseline's stay where they are at any Gaussian budget.</p>
+  <div class="console">
+    <div class="c-top">
+      <label for="budget-range">Gaussian budget</label>
+      <div class="slide">
+        <input class="rng" type="range" id="budget-range" min="0" max="2" step="1" value="0" aria-describedby="readout">
+        <div class="stops" id="budget-stops"></div>
+      </div>
+      <output id="budget-out" for="budget-range">8K</output>
+    </div>
+    <div class="c-main">
+      <figure class="tile base">
+        <div class="pic"><img id="img-base" src="assets/budget/f4_8k.jpg" width="640" height="640" alt="Novel view of a staircase rendered by the F4Splat baseline at the selected budget"><span class="tag">Baseline <small>(F⁴Splat)</small></span></div>
+        <div class="meter">
+          <div><span>Peak memory</span><b id="mem-base">10.1 GB</b><i id="memb-base"></i></div>
+          <div><span>Latency</span><b id="lat-base">0.87 s</b><i id="latb-base"></i></div>
+        </div>
+      </figure>
+      <figure class="tile ours">
+        <div class="pic"><img id="img-ours" src="assets/budget/rl_8k.jpg" width="640" height="640" alt="The same view rendered by RLSplat at the selected budget"><span class="tag ours">RLSplat</span></div>
+        <div class="meter">
+          <div><span>Peak memory</span><b id="mem-ours">1.3 GB</b><i id="memb-ours"></i></div>
+          <div><span>Latency</span><b id="lat-ours">0.23 s</b><i id="latb-ours"></i></div>
+        </div>
+      </figure>
+      <div class="plot">
+        <div class="seg" role="group" aria-label="Chart metric">
+          <button type="button" id="plot-mem" aria-pressed="true">Peak memory</button>
+          <button type="button" id="plot-lat" aria-pressed="false">Latency</button>
+        </div>
+        <svg id="plot" viewBox="0 0 440 330" role="img" aria-label="Cost against Gaussian budget for RLSplat and the baseline"></svg>
+      </div>
+    </div>
+    <p class="readout" id="readout" aria-live="polite"></p>
+  </div>
+  <p class="cap">Same RE10K scene and the same budget for both methods. Peak memory and latency are measured on one RTX A6000 on ACID, excluding data loading, pose alignment and rendering.</p>
+  <p class="note">Earlier methods predict a dense set of Gaussians and prune it, so they pay the full price at any budget. RLSplat generates only what you ask for. Each Gaussian is refined by attending only to its neighbors, found with a hierarchical search that is 27× faster than an exact one, so decoding cost grows linearly with the number of Gaussians.</p>
+</section>
+
+<div class="wrap chap" id="reinforcement-learning">
+  <h2><span class="rl">R</span>einforcement <span class="rl">L</span>earning</h2>
+  <p>Where the budget goes</p>
+</div>
+
+<style>
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:26px}
+.how h3{font-size:clamp(25px,2.8vw,32px);line-height:1.15;margin:0;font-weight:450;letter-spacing:-.012em}
+.how h3 .rl{font-weight:700;color:var(--rl)}
+.how .which{color:var(--muted);font-size:15.5px;margin:4px 0 12px}
+.how p{margin:0}
+.maps{margin-top:clamp(36px,5vw,56px)}
+.mhead{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mhead h3{font-size:19px;font-weight:650;margin:0}
+.legend{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14.5px}
+.legend i{display:block;width:120px;height:10px;border-radius:5px;background:linear-gradient(to right,#2166AC,#92C5DE,#F7F7F7,#F4A582,#B2182B)}
+.mgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1vw,12px)}
+.mgrid img{width:100%;aspect-ratio:1/1;border-radius:10px;background:var(--line)}
+.pipe{margin-top:28px}
+.pipe summary{cursor:pointer;color:var(--link);font-weight:600;width:max-content;max-width:100%}
+.paperfig{margin:16px 0 0;background:var(--figure);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,24px);overflow-x:auto}
+.paperfig img{min-width:680px;width:100%;height:auto}
+@media (max-width:760px){.how{grid-template-columns:1fr}.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="wrap sec" id="policy">
+  <h3 class="t">A policy decides where the budget goes</h3>
+  <p class="lede">A learned policy splits the budget across local regions of the scene, so exactly the requested number of Gaussians is generated. The split is discrete and has no gradient, so the policy is trained with GSPO, a reinforcement learning method, with rendering quality as the reward.</p>
+  <div class="loopwrap">
+    <ol class="loop" aria-label="Training loop"><li>Policy splits the budget</li><li>Render the scene</li><li>Reward: image quality</li></ol>
+    <div class="back"><span>GSPO update</span></div>
+  </div>
+  <div class="maps">
+    <div class="mhead">
+      <h3>What the policy learned</h3>
+      <div class="legend"><span>fewer Gaussians</span><i></i><span>more</span></div>
+      <div class="seg paper" role="group" aria-label="Image shown">
+        <button type="button" data-map="map" aria-pressed="true">Budget map</button>
+        <button type="button" data-map="in" aria-pressed="false">Input view</button>
+      </div>
+    </div>
+    <div class="mgrid" id="mgrid"></div>
+    <p class="cap">Relative to an even split, from 0.25× to 4×. The bed, the facades and the houses get the budget. Blank walls, water and sky get far less. From Figures 8 to 10 of the paper.</p>
+  </div>
+  <details class="pipe">
+    <summary>See the full pipeline</summary>
+    <figure class="paperfig" style="margin-inline:0">
+      <img src="assets/method.png" width="1853" height="597" alt="Overview diagram: context images pass through a geometry backbone to anchor tokens, the Gaussian allocation policy assigns a number of Gaussians to each anchor, and resource-linear decoding spawns and refines Gaussian tokens using hierarchical neighbor search and local cross-attention.">
+    </figure>
+    <p class="cap">Overview of RLSplat, from Figure 2 of the paper.</p>
+  </details>
+</section>
+
+<style>
+.cmpgrid{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.cmp{position:relative;border-radius:16px;overflow:hidden;background:#1b231e;aspect-ratio:1/1;--pos:50%;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .left{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp .tag.r{left:auto;right:10px}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.cmp .bar::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:18px;height:10px;margin:-5px 0 0 -9px;background:
+  linear-gradient(45deg,#222 50%,transparent 50%) left/7px 7px no-repeat,linear-gradient(-135deg,#222 50%,transparent 50%) right/7px 7px no-repeat}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp:has(input:focus-visible){outline:3px solid var(--link);outline-offset:3px}
+.side{display:grid;gap:24px}
+.picks{display:flex;flex-wrap:wrap;gap:16px 28px}
+.split h3{font-size:19px;line-height:1.3;font-weight:650;margin:0 0 4px}
+.split > p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.srow{padding:12px 0;border-top:1px solid var(--line)}
+.srow .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.srow .hd b{font-weight:650}
+.srow .hd span{font-size:16px}
+.srow .hd span b{font-size:21px;font-weight:700}
+.sbar{height:16px;border-radius:8px;background:color-mix(in srgb,var(--ink) 13%,transparent);margin:8px 0 7px;overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:8px;background:var(--muted);width:var(--w)}
+.srow small{color:var(--muted);font-size:14.5px}
+.srow.us .hd b,.srow.us .hd span b{color:var(--link)}
+.srow.us .sbar i{background:var(--link)}
+.srow.dim{opacity:.55}
+@media (max-width:820px){.cmpgrid{grid-template-columns:1fr}}
+</style>
+<section class="wrap sec" id="quality">
+  <h3 class="t">Same 8K Gaussians, sharper detail</h3>
+  <p class="lede">Every method gets the same 8,192 Gaussians for this scene. What differs is where they go. Drag across the image to compare.</p>
+  <div class="cmpgrid">
+    <div class="cmp" id="cmp">
+      <img id="cmp-right" src="assets/compare/rl.jpg" alt="RLSplat result" width="880" height="880">
+      <img id="cmp-left" class="left" src="assets/compare/f4.jpg" alt="Baseline result" width="880" height="880">
+      <span class="tag" id="cmp-tag">F⁴Splat</span><span class="tag ours r">RLSplat</span>
+      <div class="bar" aria-hidden="true"></div>
+      <input type="range" id="cmp-range" min="0" max="100" value="50" aria-label="Position of the divider between the baseline and RLSplat">
+    </div>
+    <div class="side">
+      <div class="picks">
+        <div class="ctl"><span id="lbl-base">Compare RLSplat with</span>
+          <div class="seg paper" role="group" aria-labelledby="lbl-base">
+            <button type="button" data-base="f4" aria-pressed="true">F⁴Splat</button>
+            <button type="button" data-base="eco" aria-pressed="false">EcoSplat</button>
+            <button type="button" data-base="gt" aria-pressed="false">Ground truth</button>
+          </div>
+        </div>
+        <div class="ctl"><span id="lbl-view">Show</span>
+          <div class="seg paper" role="group" aria-labelledby="lbl-view">
+            <button type="button" data-view="render" aria-pressed="true">Rendered view</button>
+            <button type="button" data-view="alloc" aria-pressed="false">Gaussian centers</button>
+          </div>
+        </div>
+      </div>
+      <div class="split">
+        <h3>Where each method puts its 8,192 Gaussians</h3>
+        <p>Each bar is the whole budget. The filled part lands on the stairs.</p>
+        <div class="srow dim" data-row="eco" style="--w:30.8%">
+          <div class="hd"><b>EcoSplat</b><span><b>2,521</b> on the stairs</span></div>
+          <div class="sbar"><i></i></div>
+          <small>Stairs 17.79 dB, full view 21.82 dB</small>
+        </div>
+        <div class="srow" data-row="f4" style="--w:36.9%">
+          <div class="hd"><b>F⁴Splat</b><span><b>3,026</b> on the stairs</span></div>
+          <div class="sbar"><i></i></div>
+          <small>Stairs 20.00 dB, full view 23.42 dB</small>
+        </div>
+        <div class="srow us" style="--w:65.8%">
+          <div class="hd"><b>RLSplat</b><span><b>5,388</b> on the stairs</span></div>
+          <div class="sbar"><i></i></div>
+          <small>Stairs 23.51 dB, full view 26.51 dB</small>
+        </div>
+      </div>
+      <p class="cap" id="cmp-note" style="margin:0">PSNR, higher is better. From Figure 4 of the paper.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.rhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:8px}
+.rscroll{overflow-x:auto;margin-inline:-4px;padding-inline:4px}
+#results{display:block;width:100%;min-width:660px;height:auto;overflow:visible}
+#results text{font:500 14px var(--sans);fill:var(--muted)}
+#results .grid{stroke:var(--line);stroke-width:1}
+#results .axis{stroke:var(--muted);stroke-width:1}
+#results .l-rl{stroke:var(--link);stroke-width:3.5;fill:none;stroke-linejoin:round}
+#results .l-f4{stroke:var(--ink);stroke-width:2;fill:none;opacity:.8}
+#results .l-eco{stroke:var(--muted);stroke-width:2;fill:none}
+#results .m-rl{fill:var(--link)}
+#results .m-f4{fill:var(--ink);opacity:.85}
+#results .m-eco{fill:var(--muted)}
+#results .m-fix{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+#results .t-rl{fill:var(--link);font-weight:700;font-size:16px}
+#results .t-ink{fill:var(--ink);font-weight:600}
+#results .note{stroke:var(--link);stroke-width:2;stroke-dasharray:6 5;fill:none}
+#results .t-note{fill:var(--link);font-weight:700;font-size:17px;paint-order:stroke;stroke:var(--paper);stroke-width:7px;stroke-linejoin:round}
+.say{font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:62ch;margin:18px 0 0;text-wrap:pretty}
+.say b{color:var(--link);font-weight:650}
+</style>
+<section class="wrap sec" id="fewer">
+  <h2>Better quality from a fraction of the Gaussians</h2>
+  <p class="lede">Models that output one Gaussian per pixel or voxel produce hundreds of thousands of them. RLSplat scores higher with tens of thousands.</p>
+  <div class="rhead">
+    <div class="ctl"><span id="lbl-views">Input views</span>
+      <div class="seg paper" id="views-pick" role="group" aria-labelledby="lbl-views"></div>
+    </div>
+  </div>
+  <div class="rscroll"><svg id="results" viewBox="0 0 860 430" role="img" aria-label="PSNR against number of Gaussians for six methods"></svg></div>
+  <p class="say" id="say" aria-live="polite"></p>
+  <p class="cap">ACID, zero-shot from RE10K, at 256 × 256. EcoSplat, F⁴Splat and RLSplat take a budget and are plotted at 1K, 2K and 4K Gaussians per input view. NoPoSplat, SPFSplat and AnySplat output a number fixed by the input. 1K is 1,024. From Tables 1 and 2 of the paper.</p>
+</section>
+
+<style>
+.bib{margin-top:22px;background:var(--console);color:var(--c-ink);border-radius:16px;padding:16px 24px 22px;display:grid;gap:10px}
+.bib pre{margin:0;overflow-x:auto;padding-bottom:4px;font:400 14.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.bib button{justify-self:end;font:600 14px var(--sans);padding:7px 14px;border-radius:999px;border:1px solid var(--c-line);background:color-mix(in srgb,var(--c-ink) 8%,var(--console));color:var(--c-ink);cursor:pointer}
+.bib button:hover{background:color-mix(in srgb,var(--c-ink) 15%,var(--console))}
+.bib button:focus-visible{outline:3px solid var(--ours)}
+.foot{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+<section class="wrap sec" id="cite">
+  <h2>Cite</h2>
+  <div class="bib">
+    <button type="button" id="copy-bib">Copy BibTeX</button>
+<pre id="bibtex">@inproceedings{kim2027rlsplat,
+  title     = {RLSplat: Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting},
+  author    = {Kim, Injae and Joo, Minseok and Park, Jihwan and Kim, Sehyung and Bae, Minseong and Kim, Hyunwoo J.},
+  booktitle = {ICLR},
+  year      = {2027}
+}</pre>
+  </div>
+</section>
+
+<footer class="wrap foot">
+  <span><a href="https://mlv.kaist.ac.kr/">Machine Learning and Vision Lab</a>, KAIST</span>
+  <span>Contact: <a href="mailto:injae.kim@kaist.ac.kr">injae.kim@kaist.ac.kr</a></span>
+</footer>
+
+<script>
+// ---------------------------------------------------------------------------
+// Page data. Replace the cost measurements with the exact values from your logs.
+// To add a slider stop, add its two renders to assets/budget/ and one line to STOPS.
+// ---------------------------------------------------------------------------
+const BASELINE = { name: "F⁴Splat", mem: 10.1, lat: 0.87 };          // GB, seconds
+const CURVE = [                                                       // RLSplat, measured points
+  { b: 2,  mem: 1.05, lat: 0.21 },
+  { b: 8,  mem: 1.3,  lat: 0.23 },
+  { b: 16, mem: 2.0,  lat: 0.24 },
+  { b: 32, mem: 3.3,  lat: 0.27 },
+  { b: 64, mem: 6.0,  lat: 0.33 },
+];
+const STOPS = [                                                       // budgets that have renders
+  { b: 8,  base: "assets/budget/f4_8k.jpg",  ours: "assets/budget/rl_8k.jpg"  },
+  { b: 32, base: "assets/budget/f4_32k.jpg", ours: "assets/budget/rl_32k.jpg" },
+  { b: 64, base: "assets/budget/f4_64k.jpg", ours: "assets/budget/rl_64k.jpg" },
+];
+// Tables 1 and 2 of the paper: [method, input views, Gaussians in K, PSNR in dB].
+// "budget" are the budget-controllable methods, "fixed" the fixed-output ones,
+// "pair" the RLSplat rows that Table 2 sets against the fixed-output methods.
+const RESULTS = {"budget":[["EcoSplat",8,32,23.29],["EcoSplat",16,64,23.86],["EcoSplat",24,96,23.81],["F4Splat",8,32,24.5],["F4Splat",16,64,25.09],["F4Splat",24,96,25.31],["RLSplat",8,32,25.24],["RLSplat",16,64,25.75],["RLSplat",24,96,25.94],["EcoSplat",8,16,21.63],["EcoSplat",16,32,22.63],["EcoSplat",24,48,22.73],["F4Splat",8,16,24.12],["F4Splat",16,32,24.72],["F4Splat",24,48,24.95],["RLSplat",8,16,25.11],["RLSplat",16,32,25.63],["RLSplat",24,48,25.82],["EcoSplat",8,8,18.99],["EcoSplat",16,16,20.03],["EcoSplat",24,24,20.28],["F4Splat",8,8,23.61],["F4Splat",16,16,24.21],["F4Splat",24,24,24.45],["RLSplat",8,8,24.82],["RLSplat",16,16,25.38],["RLSplat",24,24,25.58]],"fixed":[["NoPoSplat",8,512,22.84],["NoPoSplat",16,1024,22.14],["NoPoSplat",24,1536,21.78],["SPFSplat",8,512,24.89],["SPFSplat",16,1024,25.07],["SPFSplat",24,1536,25.0],["AnySplat",8,470,23.3],["AnySplat",16,885,23.88],["AnySplat",24,1259,24.04]],"pair":[["RLSplat",8,32,25.24],["RLSplat",16,32,25.63],["RLSplat",24,24,25.58]]};
+const MAPS = 6;
+
+const $ = (id) => document.getElementById(id);
+const fmtMem = (v) => v.toFixed(1) + " GB";
+const fmtLat = (v) => v.toFixed(2) + " s";
+const point = (b) => CURVE.find((p) => p.b === b);
+
+// ---- budget console -------------------------------------------------------
+let metric = "mem";
+const range = $("budget-range");
+range.max = STOPS.length - 1;
+STOPS.forEach((s, i) => {
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.textContent = s.b + "K"; btn.setAttribute("aria-label", "Set budget to " + s.b + "K");
+  btn.addEventListener("click", () => { range.value = i; renderBudget(); });
+  $("budget-stops").appendChild(btn);
+  [s.base, s.ours].forEach((src) => { const im = new Image(); im.src = src; });
+});
+
+function drawPlot(active) {
+  const W = 440, H = 330, L = 46, R = 18, T = 26, B = 40;
+  const isMem = metric === "mem";
+  const ymax = isMem ? 12 : 1, yticks = isMem ? [0, 4, 8, 12] : [0, 0.25, 0.5, 0.75, 1];
+  const x = (b) => L + (W - L - R) * b / 64;
+  const y = (v) => H - B - (H - T - B) * v / ymax;
+  const val = (p) => (isMem ? p.mem : p.lat);
+  const base = isMem ? BASELINE.mem : BASELINE.lat;
+  let s = "";
+  yticks.forEach((t) => {
+    s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}"/>`;
+    s += `<text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${isMem ? t : t.toFixed(2)}</text>`;
+  });
+  s += `<text x="${L - 8}" y="${T - 12}" text-anchor="end">${isMem ? "GB" : "s"}</text>`;
+  CURVE.forEach((p) => { if (p.b !== 2) s += `<text x="${x(p.b)}" y="${H - B + 20}" text-anchor="middle">${p.b}K</text>`; });
+  s += `<text x="${x(2) - 2}" y="${H - B + 20}" text-anchor="middle">2K</text>`;
+  s += `<text x="${W - R}" y="${H - 4}" text-anchor="end">Gaussian budget</text>`;
+  s += `<line class="bline" x1="${L}" x2="${W - R}" y1="${y(base)}" y2="${y(base)}"/>`;
+  s += `<text class="lb" x="${W - R}" y="${y(base) - 9}" text-anchor="end">${BASELINE.name}: ${isMem ? fmtMem(base) : fmtLat(base)} at any Gaussian budget</text>`;
+  s += `<polyline class="oline" points="${CURVE.map((p) => x(p.b) + "," + y(val(p))).join(" ")}"/>`;
+  CURVE.forEach((p) => { s += `<circle class="dot" cx="${x(p.b)}" cy="${y(val(p))}" r="4.5"/>`; });
+  const a = point(active);
+  if (a) {
+    const ax = x(a.b), ay = y(val(a)), right = a.b < 40;
+    s += `<line class="grid" x1="${ax}" x2="${ax}" y1="${ay}" y2="${H - B}" style="stroke:var(--ours);stroke-opacity:.45"/>`;
+    s += `<circle class="now" cx="${ax}" cy="${ay}" r="8"/>`;
+    s += `<text class="lo" x="${ax + (right ? 12 : -12)}" y="${ay - 18}" text-anchor="${right ? "start" : "end"}">RLSplat: ${isMem ? fmtMem(val(a)) : fmtLat(val(a))}</text>`;
+  }
+  $("plot").innerHTML = s;
+}
+
+function renderBudget() {
+  const i = +range.value, stop = STOPS[i], p = point(stop.b);
+  range.style.setProperty("--fill", (STOPS.length > 1 ? (i / (STOPS.length - 1)) * 100 : 0) + "%");
+  $("budget-out").textContent = stop.b + "K";
+  [...$("budget-stops").children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+  $("img-base").src = stop.base; $("img-ours").src = stop.ours;
+  $("mem-base").textContent = fmtMem(BASELINE.mem); $("lat-base").textContent = fmtLat(BASELINE.lat);
+  $("mem-ours").textContent = fmtMem(p.mem); $("lat-ours").textContent = fmtLat(p.lat);
+  $("memb-ours").style.setProperty("--w", (p.mem / BASELINE.mem) * 100 + "%");
+  $("latb-ours").style.setProperty("--w", (p.lat / BASELINE.lat) * 100 + "%");
+  $("readout").innerHTML = `At <b>${stop.b}K Gaussians</b>, RLSplat peaks at <b>${fmtMem(p.mem)}</b> and takes <b>${fmtLat(p.lat)}</b>. ` +
+    `${BASELINE.name} needs ${fmtMem(BASELINE.mem)} and ${fmtLat(BASELINE.lat)} at every Gaussian budget.`;
+  drawPlot(stop.b);
+}
+range.addEventListener("input", renderBudget);
+[["plot-mem", "mem"], ["plot-lat", "lat"]].forEach(([id, m]) => $(id).addEventListener("click", () => {
+  metric = m; $("plot-mem").setAttribute("aria-pressed", m === "mem"); $("plot-lat").setAttribute("aria-pressed", m === "lat");
+  drawPlot(STOPS[+range.value].b);
+}));
+renderBudget();
+
+// ---- same-budget comparison ------------------------------------------------
+const cmp = { base: "f4", view: "render" };
+const NAMES = { f4: "F⁴Splat", eco: "EcoSplat", gt: "Ground truth" };
+function renderCompare() {
+  const alloc = cmp.view === "alloc";
+  const leftKey = cmp.base === "gt" ? "gt" : cmp.base + (alloc ? "_alloc" : "");
+  $("cmp-left").src = "assets/compare/" + leftKey + ".jpg";
+  $("cmp-right").src = "assets/compare/rl" + (alloc ? "_alloc" : "") + ".jpg";
+  $("cmp-tag").textContent = NAMES[cmp.base];
+  document.querySelectorAll("[data-base]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.base === cmp.base));
+  document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === cmp.view));
+  document.querySelectorAll("[data-row]").forEach((r) => r.classList.toggle("dim", r.dataset.row !== cmp.base && cmp.base !== "gt"));
+  $("cmp-note").textContent = (alloc ? "Red dots are Gaussian centers in the stair region. " : "") + "PSNR, higher is better. From Figure 4 of the paper.";
+}
+document.querySelectorAll("[data-base]").forEach((b) => b.addEventListener("click", () => { cmp.base = b.dataset.base; renderCompare(); }));
+document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => { cmp.view = b.dataset.view; renderCompare(); }));
+$("cmp-range").addEventListener("input", (e) => $("cmp").style.setProperty("--pos", e.target.value + "%"));
+renderCompare();
+
+// ---- quality against number of Gaussians ------------------------------------
+let views = 24;
+const kLabel = (k) => (k >= 1024 ? (k / 1024) + "M" : k + "K");
+const kWords = (k) => k.toLocaleString("en-US") + "K";
+function drawResults() {
+  const W = 860, H = 430, L = 56, R = 28, T = 40, B = 54, X0 = 3, X1 = 11, Y0 = 18, Y1 = 27;
+  const x = (k) => L + (W - L - R) * (Math.log2(k) - X0) / (X1 - X0);
+  const y = (p) => H - B - (H - T - B) * (p - Y0) / (Y1 - Y0);
+  const rows = (set, m) => RESULTS[set].filter((r) => r[1] === views && (!m || r[0] === m)).sort((a, b) => a[2] - b[2]);
+  let s = "";
+  for (let p = Y0; p <= 26; p += 2) {
+    s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}"/><text x="${L - 10}" y="${y(p) + 5}" text-anchor="end">${p}</text>`;
+  }
+  s += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`;
+  for (let e = X0; e <= X1; e++) {
+    const k = 2 ** e;
+    s += `<line class="axis" x1="${x(k)}" x2="${x(k)}" y1="${H - B}" y2="${H - B + 6}"/><text x="${x(k)}" y="${H - B + 24}" text-anchor="middle">${kLabel(k)}</text>`;
+  }
+  s += `<text x="${L - 44}" y="${T - 18}">PSNR in dB, higher is better</text>`;
+  s += `<text x="${W - R}" y="${H - 6}" text-anchor="end">Gaussians in the scene, log scale</text>`;
+  const shape = (cls, cx, cy, tip) => {
+    const t = `<title>${tip}</title>`;
+    if (cls === "m-rl") return `<circle class="${cls}" cx="${cx}" cy="${cy}" r="7">${t}</circle>`;
+    if (cls === "m-f4") return `<rect class="${cls}" x="${cx - 5.5}" y="${cy - 5.5}" width="11" height="11">${t}</rect>`;
+    if (cls === "m-eco") return `<path class="${cls}" d="M${cx} ${cy - 7}L${cx + 7} ${cy + 5.5}L${cx - 7} ${cy + 5.5}Z">${t}</path>`;
+    return `<path class="${cls}" d="M${cx} ${cy - 8}L${cx + 8} ${cy}L${cx} ${cy + 8}L${cx - 8} ${cy}Z">${t}</path>`;
+  };
+  const tip = (r) => `${r[0].replace("F4", "F⁴")}: ${r[3].toFixed(2)} dB with ${kWords(r[2])} Gaussians`;
+  [["EcoSplat", "eco", "EcoSplat", 6], ["F4Splat", "f4", "F⁴Splat", 8], ["RLSplat", "rl", "RLSplat", 5]].forEach(([m, c, label, dy]) => {
+    const pts = rows("budget", m);
+    s += `<polyline class="l-${c}" points="${pts.map((r) => x(r[2]) + "," + y(r[3])).join(" ")}"/>`;
+    pts.forEach((r) => { s += shape("m-" + c, x(r[2]), y(r[3]), tip(r)); });
+    const last = pts[pts.length - 1];
+    s += `<text class="${c === "rl" ? "t-rl" : "t-ink"}" x="${x(last[2]) + 14}" y="${y(last[3]) + dy}">${label}</text>`;
+  });
+  const fixed = rows("fixed");
+  fixed.forEach((r) => {
+    const cx = x(r[2]), cy = y(r[3]), left = W - R - cx < 110;
+    s += shape("m-fix", cx, cy, tip(r));
+    s += `<text class="t-ink" x="${cx + (left ? -14 : 14)}" y="${cy + 5}" text-anchor="${left ? "end" : "start"}">${r[0]}</text>`;
+  });
+  const ours = rows("pair")[0], best = fixed.reduce((a, b) => (b[3] > a[3] ? b : a)), ratio = Math.round(best[2] / ours[2]);
+  const ax = x(ours[2]), ay = y(ours[3]), bx = x(best[2]), by = y(best[3]), ny = y(Y1) + 14;
+  s += `<path class="note" d="M${ax} ${ay - 12}V${ny}H${bx}V${by - 12}"/>`;
+  s += `<text class="t-note" x="${(ax + bx) / 2}" y="${ny + 6}" text-anchor="middle">${ratio}× fewer Gaussians</text>`;
+  $("results").innerHTML = s;
+  $("say").innerHTML = `With ${views} input views, RLSplat reaches <b>${ours[3].toFixed(2)} dB with ${kWords(ours[2])} Gaussians</b>. ` +
+    `${best[0]}, the strongest fixed-output method, gets ${best[3].toFixed(2)} dB with ${kWords(best[2])}.`;
+  [...$("views-pick").children].forEach((b) => b.setAttribute("aria-pressed", +b.dataset.v === views));
+}
+[8, 16, 24].forEach((v) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = v; b.dataset.v = v; b.setAttribute("aria-label", v + " input views");
+  b.addEventListener("click", () => { views = v; drawResults(); });
+  $("views-pick").appendChild(b);
+});
+drawResults();
+
+// ---- allocation maps --------------------------------------------------------
+const MAP_ALT = ["bedroom with a bed", "blank wall beside the bed", "white building behind a pool", "dollhouse view of a flat", "houses on a lake shore", "courtyard of a house"];
+for (let i = 1; i <= MAPS; i++) {
+  const im = document.createElement("img");
+  im.width = 306; im.height = 306; im.dataset.i = i;
+  $("mgrid").appendChild(im);
+  const pre = new Image(); pre.src = `assets/alloc/a${i}_in.jpg`;
+}
+function renderMaps(kind) {
+  [...$("mgrid").children].forEach((im) => {
+    im.src = `assets/alloc/a${im.dataset.i}_${kind}.jpg`;
+    im.alt = (kind === "map" ? "Budget map over an input view: " : "Input view: ") + MAP_ALT[im.dataset.i - 1];
+  });
+  document.querySelectorAll("[data-map]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.map === kind));
+}
+document.querySelectorAll("[data-map]").forEach((b) => b.addEventListener("click", () => renderMaps(b.dataset.map)));
+renderMaps("map");
+
+// ---- copy BibTeX -------------------------------------------------------------
+$("copy-bib").addEventListener("click", async () => {
+  const btn = $("copy-bib"), text = $("bibtex").textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+  catch (err) {
+    const sel = getSelection(), r = document.createRange();
+    r.selectNodeContents($("bibtex")); sel.removeAllRanges(); sel.addRange(r);
+    btn.textContent = "Selected. Press Ctrl+C";
+  }
+  setTimeout(() => { btn.textContent = "Copy BibTeX"; }, 2200);
+});
+
+/* Theme: follows the visitor's system setting until they pick one with the button. */
+(function(){
+  const root=document.documentElement,btn=document.getElementById("theme");
+  const label=()=>{const next=root.dataset.theme==="light"?"dark":"light";btn.setAttribute("aria-label","Switch to "+next+" theme");btn.title="Switch to "+next+" theme"};
+  const video=document.getElementById("teaser");
+  const film=()=>{const t=root.dataset.theme==="light"?"light":"dark",src=video.dataset[t];if(video.getAttribute("src")===src)return;
+    const at=video.currentTime,playing=!video.paused;video.poster=video.dataset[t==="light"?"posterLight":"posterDark"];video.src=src;
+    video.addEventListener("loadedmetadata",()=>{if(at>0)video.currentTime=at;if(playing)video.play().catch(()=>{})},{once:true})};
+  const apply=()=>{label();film()};
+  apply();
+  btn.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("rlsplat-theme",root.dataset.theme)}catch(e){}apply()});
+  if(window.matchMedia)matchMedia("(prefers-color-scheme: light)").addEventListener("change",(e)=>{let saved;try{saved=localStorage.getItem("rlsplat-theme")}catch(err){}if(saved!=="light"&&saved!=="dark"){root.dataset.theme=e.matches?"light":"dark";apply()}});
+})();
+</script>
+</body>
 </html>
