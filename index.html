@@ -6,6 +6,12 @@
 <title>RLSplat: Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting</title>
 <script>(function(){var t;try{t=localStorage.getItem("rlsplat-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})();</script>
 <meta name="description" content="RLSplat: Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting. Inference latency and peak memory fall linearly with the Gaussian budget.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RLSplat: Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting">
+<meta property="og:description" content="Feed-forward 3DGS whose inference latency and peak memory fall linearly with the Gaussian budget. ICLR 2027.">
+<meta property="og:url" content="https://mlvlab.github.io/RLSplat/">
+<meta property="og:image" content="https://mlvlab.github.io/RLSplat/assets/teaser_poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1512'/%3E%3Crect x='6' y='19' width='20' height='5' rx='2.5' fill='%23ffffff' fill-opacity='.18'/%3E%3Crect x='6' y='19' width='8' height='5' rx='2.5' fill='%23b8f259'/%3E%3Ccircle cx='14' cy='12' r='4' fill='%23b8f259'/%3E%3C/svg%3E">
 <style>
 /* Layout idea: the teaser's dark sheet, read in two chapters named after the two meanings of RL; raised panels wherever the visitor measures something. */
@@ -26,7 +32,7 @@ img,video{max-width:100%;height:auto;display:block}
 h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font-weight:650;margin:0;text-wrap:balance}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-.sec{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
+.sec{padding-block:clamp(44px,6vw,72px);border-top:1px solid var(--line)}
 .sec > .lede{margin:14px 0 28px;color:var(--muted);max-width:64ch}
 .cap{color:var(--muted);font-size:15px;margin:12px 0 0;max-width:84ch}
 .ctl{display:grid;gap:8px}
@@ -77,31 +83,45 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 .means span span,.means a > span{color:var(--muted);font-size:17px}
 .means b span{color:var(--rl);font-size:inherit}
 .means a:hover b{text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:.16em}
-.spec{margin:32px 0 0;border-top:1px solid var(--line)}
-.spec div{display:grid;grid-template-columns:9.5rem 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
-.spec dt{color:var(--muted);font-size:15px;padding-top:2px}
-.spec dd{margin:0}
-.spec sup{font-size:.68em;color:var(--muted);margin-left:1px}
-.spec a{color:inherit;text-decoration-color:var(--muted)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.by{margin:clamp(26px,3.4vw,40px) 0 0}
+.by p{margin:0}
+.authors{font-size:clamp(17px,1.7vw,20px);line-height:1.5}
+.authors a{color:inherit;text-decoration-color:color-mix(in srgb,var(--muted) 60%,transparent)}
+.authors a:hover{text-decoration-color:var(--link)}
+.by sup{font-size:.66em;color:var(--muted);margin-left:1px}
+.aff{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:10px!important;font-size:16px}
+.aff .dim{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
 .btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;line-height:1.2}
 .btn:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .btn.primary{background:var(--ink);color:var(--paper)}
 .btn.primary:hover{background:color-mix(in srgb,var(--ink) 86%,var(--paper))}
-@media (max-width:560px){.spec div{grid-template-columns:1fr;gap:2px}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.screen{background:var(--paper);border-radius:18px;overflow:hidden}
+:root[data-theme="light"] .screen{border:1px solid var(--line)}
+.screen video{width:100%;aspect-ratio:16/9;background:var(--paper)}
+@media (min-width:901px){.hero h1{font-size:clamp(96px,12.5vw,160px)}.hero .title{font-size:clamp(22px,2.2vw,28px)}
+  .hero .means{gap:12px 28px;margin-top:22px}.hero .means b{font-size:clamp(19px,2vw,23px)}.hero .means a > span{font-size:15.5px}}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
 </style>
 <section class="wrap hero">
+  <div class="hero-grid">
+  <div>
   <h1><span class="rl">RL</span>Splat</h1>
   <p class="title">Resource-Linear Budget Control for Feed-forward 3D Gaussian Splatting</p>
   <div class="means">
     <a href="#resource-linear"><b><span class="rl">R</span>esource-<span class="rl">L</span>inear</b><span>what the budget costs</span></a>
     <a href="#reinforcement-learning"><b><span class="rl">R</span>einforcement <span class="rl">L</span>earning</b><span>where the budget goes</span></a>
   </div>
-  <dl class="spec">
-    <div><dt>Authors</dt><dd><a href="https://k-nowing.github.io/">Injae Kim</a><sup>1</sup>, <a href="https://zoomkinseok.github.io/">Minseok Joo</a><sup>2</sup>, <a href="https://jihwanp.github.io/">Jihwan Park</a><sup>1</sup>, <a href="mailto:shkim129@korea.ac.kr">Sehyung Kim</a><sup>2</sup>, <a href="https://kylebae1017.github.io/">Minseong Bae</a><sup>1</sup>, <a href="https://scholar.google.com/citations?hl=en&amp;user=LfBoJt8AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Hyunwoo J. Kim</a><sup>1*</sup></dd></div>
-    <div><dt>Affiliations</dt><dd><sup>1</sup>KAIST &nbsp; <sup>2</sup>Korea University &nbsp; <span style="color:var(--muted)"><sup>*</sup>corresponding author</span></dd></div>
-    <div><dt>Accepted to</dt><dd><span class="venue">ICLR 2027</span></dd></div>
-  </dl>
+  </div>
+  <div class="screen">
+    <video id="teaser" data-dark="assets/teaser.mp4" data-light="assets/teaser_light.mp4" data-poster-dark="assets/teaser_poster.jpg" data-poster-light="assets/teaser_poster_light.jpg" controls autoplay muted playsinline preload="metadata" aria-label="A one-minute silent overview of RLSplat"></video>
+  </div>
+  </div>
+  <div class="by">
+    <p class="authors" aria-label="Authors"><a href="https://k-nowing.github.io/">Injae Kim</a><sup>1</sup>, <a href="https://zoomkinseok.github.io/">Minseok Joo</a><sup>2</sup>, <a href="https://jihwanp.github.io/">Jihwan Park</a><sup>1</sup>, <a href="mailto:shkim129@korea.ac.kr">Sehyung Kim</a><sup>2</sup>, <a href="https://kylebae1017.github.io/">Minseong Bae</a><sup>1</sup>, <a href="https://scholar.google.com/citations?hl=en&amp;user=LfBoJt8AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Hyunwoo J. Kim</a><sup>1*</sup></p>
+    <p class="aff"><span class="venue">ICLR 2027</span> <span><sup>1</sup>KAIST</span> <span><sup>2</sup>Korea University</span> <span class="dim"><sup>*</sup>corresponding author</span></p>
+  </div>
   <p class="actions">
     <a class="btn primary" href="https://arxiv.org/abs/2610.27712">Read the paper</a>
     <a class="btn" href="https://github.com/mlvlab/RLSplat">Get the code</a>
@@ -110,23 +130,28 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 </section>
 
 <style>
-.screen{background:var(--paper);border-radius:18px;overflow:hidden}
-:root[data-theme="light"] .screen{border:1px solid var(--line)}
-.screen video{width:100%;aspect-ratio:16/9;background:var(--paper)}
-.summary{font-size:clamp(19px,2vw,23px);line-height:1.5;max-width:58ch;margin:clamp(28px,4vw,44px) 0 clamp(48px,7vw,88px)}
+.summary{font-size:clamp(19px,2vw,23px);line-height:1.5;max-width:58ch;margin:0 0 clamp(24px,3.5vw,40px)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin:0 0 clamp(48px,7vw,88px)}
+.keys div{border-top:2px solid var(--rl);padding-top:14px}
+.keys dt{font-size:clamp(46px,6.4vw,80px);font-stretch:75%;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--rl)}
+.keys dd{margin:8px 0 0;color:var(--muted);font-size:16px;max-width:28ch}
+@media (max-width:560px){.keys{grid-template-columns:1fr}}
 </style>
-<section class="wrap" aria-label="Teaser video">
-  <div class="screen">
-    <video id="teaser" data-dark="assets/teaser.mp4" data-light="assets/teaser_light.mp4" data-poster-dark="assets/teaser_poster.jpg" data-poster-light="assets/teaser_poster_light.jpg" controls autoplay muted loop playsinline preload="metadata" aria-label="A one-minute silent overview of RLSplat"></video>
-  </div>
+<section class="wrap" aria-label="Summary">
   <p class="summary">Budget-controllable feed-forward 3DGS lets you choose how many Gaussians a scene gets, yet inference has cost the same whatever you chose. RLSplat generates only the Gaussians you ask for, so latency and peak memory fall linearly with the budget.</p>
+  <dl class="keys">
+    <div><dt id="key-mem">7.8×</dt><dd>less peak memory than F⁴Splat at an 8K budget</dd></div>
+    <div><dt id="key-lat">3.8×</dt><dd>lower latency than F⁴Splat at an 8K budget</dd></div>
+    <div><dt id="key-n">64×</dt><dd>fewer Gaussians than SPFSplat, at a higher PSNR</dd></div>
+  </dl>
 </section>
 
 <style>
 .chap{padding-block:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
 .chap h2{font-size:clamp(44px,8.4vw,104px);font-stretch:75%;font-weight:700;line-height:.95;letter-spacing:-.03em}
 .chap p{margin:10px 0 0;color:var(--muted);font-size:clamp(19px,2.2vw,26px)}
-.chap + .sec{border-top:0;padding-top:clamp(28px,4vw,44px)}
+.chap + style + .sec{border-top:0;padding-top:clamp(28px,4vw,44px)}
+#quality{border-top:0;padding-top:0}
 .sec h3.t{font-size:clamp(24px,2.8vw,32px);line-height:1.15;letter-spacing:-.012em;font-weight:650;margin:0;text-wrap:balance}
 .note{max-width:66ch;margin:22px 0 0}
 .loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin:26px 0 0;padding:0;list-style:none;max-width:860px}
@@ -137,7 +162,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 .back::before{content:"";position:absolute;left:-6px;top:-2px;width:8px;height:8px;border-top:2px solid var(--link);border-left:2px solid var(--link);transform:rotate(45deg)}
 .back span{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);background:var(--paper);padding:0 12px;color:var(--link);font-weight:650;white-space:nowrap}
 .loopwrap{max-width:860px}
-@media (max-width:700px){.loop{grid-template-columns:1fr;gap:30px}.loop li + li::before{left:50%;top:-22px;width:2px;height:14px;margin-left:-1px}.loop li + li::after{left:50%;top:-14px;margin:0 0 0 -4px;transform:rotate(135deg)}.back{height:auto;border:0;margin:14px 0 0}.back::before{display:none}.back span{position:static;transform:none;padding:0;display:block}}
+@media (max-width:700px){.loop{grid-template-columns:1fr;gap:30px}.loop li + li::before{left:50%;top:-22px;width:2px;height:14px;margin-left:-1px}.loop li + li::after{left:50%;top:-14px;margin:0 0 0 -4px;transform:rotate(135deg)}.loopwrap{position:relative;padding:0 0 40px 34px}.back{position:absolute;left:0;top:27px;bottom:14px;width:calc(50% + 17px);max-width:none;height:auto;margin:0;border:2px solid var(--link);border-right:0;border-top:0;border-radius:0 0 0 10px}.back::before{left:-6px;top:-1px}.back::after{content:"";position:absolute;left:0;top:0;width:22px;height:2px;background:var(--link)}.back span{left:auto;right:0;bottom:-13px;transform:translateX(50%)}}
 </style>
 <div class="wrap chap" id="resource-linear">
   <h2><span class="rl">R</span>esource-<span class="rl">L</span>inear</h2>
@@ -292,8 +317,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 .cmp .tag.r{left:auto;right:10px}
 .cmp .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
 .cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
-.cmp .bar::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:18px;height:10px;margin:-5px 0 0 -9px;background:
-  linear-gradient(45deg,#222 50%,transparent 50%) left/7px 7px no-repeat,linear-gradient(-135deg,#222 50%,transparent 50%) right/7px 7px no-repeat}
+.cmp .bar::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23222' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6l-5 5 5 5M14 6l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .cmp:has(input:focus-visible){outline:3px solid var(--link);outline-offset:3px}
 .side{display:grid;gap:24px}
@@ -368,6 +392,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 .rhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:8px}
 .rscroll{overflow-x:auto;margin-inline:-4px;padding-inline:4px}
 #results{display:block;width:100%;min-width:660px;height:auto;overflow:visible}
+@media (max-width:640px){#results{min-width:0}#results text{font-size:15px}}
 #results text{font:500 14px var(--sans);fill:var(--muted)}
 #results .grid{stroke:var(--line);stroke-width:1}
 #results .axis{stroke:var(--muted);stroke-width:1}
@@ -404,6 +429,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 .bib button{justify-self:end;font:600 14px var(--sans);padding:7px 14px;border-radius:999px;border:1px solid var(--c-line);background:color-mix(in srgb,var(--c-ink) 8%,var(--console));color:var(--c-ink);cursor:pointer}
 .bib button:hover{background:color-mix(in srgb,var(--c-ink) 15%,var(--console))}
 .bib button:focus-visible{outline:3px solid var(--ours)}
+@media (max-width:640px){.bib{padding-inline:16px}.bib pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}}
 .foot{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 </style>
 <section class="wrap sec" id="cite">
@@ -516,6 +542,8 @@ range.addEventListener("input", renderBudget);
   drawPlot(STOPS[+range.value].b);
 }));
 renderBudget();
+$("key-mem").textContent = (BASELINE.mem / point(8).mem).toFixed(1) + "×";
+$("key-lat").textContent = (BASELINE.lat / point(8).lat).toFixed(1) + "×";
 
 // ---- same-budget comparison ------------------------------------------------
 const cmp = { base: "f4", view: "render" };
@@ -538,10 +566,13 @@ renderCompare();
 
 // ---- quality against number of Gaussians ------------------------------------
 let views = 24;
+const NARROW = matchMedia("(max-width:640px)");
+NARROW.addEventListener("change", () => drawResults());
 const kLabel = (k) => (k >= 1024 ? (k / 1024) + "M" : k + "K");
 const kWords = (k) => k.toLocaleString("en-US") + "K";
 function drawResults() {
-  const W = 860, H = 430, L = 56, R = 28, T = 40, B = 54, X0 = 3, X1 = 11, Y0 = 18, Y1 = 27;
+  const narrow = NARROW.matches, W = narrow ? 460 : 860, H = narrow ? 470 : 430, L = narrow ? 40 : 56, R = narrow ? 16 : 28, T = 40, B = 54, X0 = 3, X1 = 11, Y0 = 18, Y1 = 27;
+  $("results").setAttribute("viewBox", `0 0 ${W} ${H}`);
   const x = (k) => L + (W - L - R) * (Math.log2(k) - X0) / (X1 - X0);
   const y = (p) => H - B - (H - T - B) * (p - Y0) / (Y1 - Y0);
   const rows = (set, m) => RESULTS[set].filter((r) => r[1] === views && (!m || r[0] === m)).sort((a, b) => a[2] - b[2]);
@@ -552,9 +583,10 @@ function drawResults() {
   s += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`;
   for (let e = X0; e <= X1; e++) {
     const k = 2 ** e;
-    s += `<line class="axis" x1="${x(k)}" x2="${x(k)}" y1="${H - B}" y2="${H - B + 6}"/><text x="${x(k)}" y="${H - B + 24}" text-anchor="middle">${kLabel(k)}</text>`;
+    s += `<line class="axis" x1="${x(k)}" x2="${x(k)}" y1="${H - B}" y2="${H - B + 6}"/>`;
+    if (!narrow || e % 2) s += `<text x="${x(k)}" y="${H - B + 24}" text-anchor="middle">${kLabel(k)}</text>`;
   }
-  s += `<text x="${L - 44}" y="${T - 18}">PSNR in dB, higher is better</text>`;
+  s += `<text x="${narrow ? 4 : L - 44}" y="${T - 18}">PSNR in dB, higher is better</text>`;
   s += `<text x="${W - R}" y="${H - 6}" text-anchor="end">Gaussians in the scene, log scale</text>`;
   const shape = (cls, cx, cy, tip) => {
     const t = `<title>${tip}</title>`;
@@ -580,7 +612,8 @@ function drawResults() {
   const ours = rows("pair")[0], best = fixed.reduce((a, b) => (b[3] > a[3] ? b : a)), ratio = Math.round(best[2] / ours[2]);
   const ax = x(ours[2]), ay = y(ours[3]), bx = x(best[2]), by = y(best[3]), ny = y(Y1) + 14;
   s += `<path class="note" d="M${ax} ${ay - 12}V${ny}H${bx}V${by - 12}"/>`;
-  s += `<text class="t-note" x="${(ax + bx) / 2}" y="${ny + 6}" text-anchor="middle">${ratio}× fewer Gaussians</text>`;
+  s += `<text class="t-note" x="${(ax + bx) / 2}" y="${ny + 6}" text-anchor="middle">${ratio}× fewer${narrow ? "" : " Gaussians"}</text>`;
+  if (views === 24) $("key-n").textContent = ratio + "×";
   $("results").innerHTML = s;
   $("say").innerHTML = `With ${views} input views, RLSplat reaches <b>${ours[3].toFixed(2)} dB with ${kWords(ours[2])} Gaussians</b>. ` +
     `${best[0]}, the strongest fixed-output method, gets ${best[3].toFixed(2)} dB with ${kWords(best[2])}.`;
@@ -632,6 +665,10 @@ $("copy-bib").addEventListener("click", async () => {
   const film=()=>{const t=root.dataset.theme==="light"?"light":"dark",src=video.dataset[t];if(video.getAttribute("src")===src)return;
     const at=video.currentTime,playing=!video.paused;video.poster=video.dataset[t==="light"?"posterLight":"posterDark"];video.src=src;
     video.addEventListener("loadedmetadata",()=>{if(at>0)video.currentTime=at;if(playing)video.play().catch(()=>{})},{once:true})};
+  /* The film opens with a title card that repeats the page header, so playback starts (and loops) just after it. Scrubbing back still shows it. */
+  const INTRO=8.6;
+  video.addEventListener("loadedmetadata",()=>{if(video.currentTime<INTRO)video.currentTime=INTRO});
+  video.addEventListener("ended",()=>{video.currentTime=INTRO;video.play().catch(()=>{})});
   const apply=()=>{label();film()};
   apply();
   btn.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("rlsplat-theme",root.dataset.theme)}catch(e){}apply()});
