@@ -1,0 +1,33 @@
+defaults:
+  - backbone: dvlt
+
+name: rlsplat
+
+gaussian_adapter:
+  sh_degree: 0
+
+pretrained_weights: ""
+
+# policy: the learned Gaussian allocation policy. random: base training.
+gaussian_allocation_mode: policy
+
+# Each training sample draws its budget from Beta(alpha, beta) over
+# [min_gaussian_budget, max_gaussian_budget_per_view * views].
+min_gaussian_budget: 2048
+max_gaussian_budget_per_view: 16384
+# Cap on the sum of a step's budgets; bounds the memory.
+max_gaussian_budget_per_step: 200000
+gaussian_budget_beta_alpha: 1.0
+gaussian_budget_beta_beta: 4.0
+
+# Group size C and temperature tau of the rollouts.
+rollout_group_size: 5
+rollout_temperature: 1.0
+# The fraction of deterministically allocated anchors rises from 0 to this value.
+rollout_deterministic_fraction_max: 0.9
+
+# Local refinement: layers L, neighbor anchors K_anc, neighbor Gaussians K_gs.
+refinement_depth: 2
+refinement_anchor_neighbor_count: 16
+refinement_gaussian_neighbor_count: 16
+residual_center_scale: 0.1

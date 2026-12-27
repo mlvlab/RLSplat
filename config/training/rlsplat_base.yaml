@@ -1,0 +1,38 @@
+# @package _global_
+#
+# Stage 1, base training: every sample's budget is allocated to the anchors at
+# random, so the model learns to render any allocation.
+#
+# Paper setting: 4 GPUs, gradient accumulation 2, 40k optimizer steps on RE10K.
+
+defaults:
+  - /dataset@_group_.re10k: re10k
+  - override /loss: [mse, lpips, projection, voronoi, offset]
+  - _self_
+
+wandb:
+  name: rlsplat_base
+
+model:
+  encoder:
+    gaussian_allocation_mode: random
+
+dataset:
+  re10k:
+    view_sampler:
+      # The distance between the context views grows over these steps.
+      warm_up_steps: 3750
+
+optimizer:
+  lr: 1.0e-4
+  warm_up_steps: 1000
+
+train:
+  # Random allocation has no policy to train.
+  policy_loss_weight: 0.0
+
+trainer:
+  max_steps: 40000
+  accumulate_grad_batches: 2
+  # Counted in batches, i.e. every 2000 optimizer steps.
+  val_check_interval: 4000

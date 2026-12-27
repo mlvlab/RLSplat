@@ -1,0 +1,22 @@
+defaults:
+  - view_sampler: bounded
+
+name: re10k
+roots: [datasets/re10k]
+
+original_image_shape: [360, 640]
+input_image_shape: [256, 256]
+# The cropped context images are resized to the input size of the backbone.
+context_upscale_shape: [504, 504]
+
+baseline_min: 1e-3
+baseline_max: 1e10
+max_fov: 100.0
+
+# Each training step draws its context view count N from the divisors of this number
+# and trains on (max_context_views_per_gpu / N) scenes.
+max_context_views_per_gpu: 24
+
+validation_index_path: assets/evaluation_index_re10k_val24.json
+# Context view counts to validate at, e.g. [2, 8, 24]; null = view_sampler's.
+validation_context_view_counts: null

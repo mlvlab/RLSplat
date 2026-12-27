@@ -1,0 +1,14 @@
+name: bounded
+
+# Training draws these two counts for every step (max_context_views_per_gpu).
+num_context_views: 2
+num_target_views: 4
+
+# The context views span 45 to 90 frames, or more when needed to fit N views. The
+# span grows from the initial distance over the first warm_up_steps steps.
+min_distance_between_context_views: 45
+max_distance_between_context_views: 90
+min_distance_to_context_views: 0
+warm_up_steps: 0
+initial_min_distance_between_context_views: 25
+initial_max_distance_between_context_views: 25

@@ -1,0 +1,20 @@
+# @package _global_
+#
+# RE10K test split.
+# Two context views unless overridden.
+defaults:
+  - /dataset@_group_.re10k: re10k
+  - override /dataset/view_sampler@dataset.re10k.view_sampler: evaluation
+  - _self_
+
+mode: test
+
+wandb:
+  name: rlsplat_re10k_evaluation
+
+dataset:
+  re10k:
+    roots: [datasets/re10k]
+    view_sampler:
+      index_path: assets/evaluation_index_re10k.json
+      num_context_views: 2

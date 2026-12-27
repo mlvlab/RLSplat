@@ -1,0 +1,72 @@
+defaults:
+  - model/encoder: rlsplat
+  - model/decoder: splatting_cuda
+  - loss: [mse, lpips]
+  - _self_
+
+wandb:
+  project: RLSplat
+  name: rlsplat
+  mode: disabled  # online to log to Weights & Biases
+  # Set to a fixed run id to resume the same wandb run across restarts.
+  id: null
+
+mode: train  # train | validate | test
+
+data_loader:
+  train:
+    num_workers: 4
+    persistent_workers: true
+    seed: 1234
+  val:
+    num_workers: 1
+    persistent_workers: true
+    seed: 3456
+  test:
+    num_workers: 4
+    persistent_workers: false
+    seed: 2345
+
+optimizer:
+  lr: 1.0e-5
+  warm_up_steps: 125
+  backbone_lr_multiplier: 0.1
+  policy_head_lr_multiplier: 30.0
+
+checkpointing:
+  load: null
+  every_n_train_steps: 5000
+  save_top_k: 1
+
+train:
+  print_log_every_n_steps: 10
+  camera_loss_weight: 0.1
+  policy_loss_weight: 1.0
+  policy_clip_eps: 0.2
+  # Rollouts rendered at a time (memory only); null = all.
+  rollout_chunk_size: 1
+  validation_budget_per_view_list: [1024, 2048, 4096, 8192, 16384]
+
+test:
+  output_path: outputs/test
+  align_pose: true
+  pose_align_steps: 100
+  rot_opt_lr: 0.005
+  trans_opt_lr: 0.005
+  save_image: false
+  gaussian_budget_per_view_list: [1024, 2048, 4096, 8192, 16384]
+
+trainer:
+  max_steps: 5000
+  accumulate_grad_batches: 1
+  # Counted in batches.
+  val_check_interval: 2000
+  num_sanity_val_steps: 2
+  gradient_clip_val: 0.5
+  num_nodes: 1
+
+seed: 111123
+
+hydra:
+  run:
+    dir: outputs/exp_${wandb.name}/${now:%Y-%m-%d_%H-%M-%S}

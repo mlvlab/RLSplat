@@ -1,0 +1,29 @@
+# @package _global_
+#
+# Stage 2, policy training: train the Gaussian allocation policy with GSPO, together
+# with the rest of the model, starting from a stage 1 checkpoint (rlsplat_base):
+#
+#   +training=rlsplat_gspo model.encoder.pretrained_weights=/path/to/stage1.ckpt
+#
+# Paper setting: 4 GPUs, gradient accumulation 2, 5k optimizer steps on RE10K.
+
+defaults:
+  - /dataset@_group_.re10k: re10k
+  # No offset loss: the refined centers can move freely after a reallocation.
+  - override /loss: [mse, lpips, projection, voronoi]
+  - _self_
+
+wandb:
+  name: rlsplat_gspo
+
+optimizer:
+  # Base training ends at this learning rate. The policy head starts from scratch
+  # and uses policy_head_lr_multiplier * lr = 3e-4.
+  lr: 1.0e-5
+  warm_up_steps: 125
+
+trainer:
+  max_steps: 5000
+  accumulate_grad_batches: 2
+  # Counted in batches, i.e. every 1000 optimizer steps.
+  val_check_interval: 2000

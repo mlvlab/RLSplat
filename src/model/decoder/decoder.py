@@ -1,0 +1,45 @@
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from typing import Generic, Literal, TypeVar
+
+from jaxtyping import Float
+from torch import Tensor, nn
+
+from ..types import Gaussians
+
+
+@dataclass
+class DecoderSplattingCUDACfg:
+    name: Literal["splatting_cuda"]
+    background_color: list[float]
+    low_pass_filter: float = 0.3
+
+
+@dataclass
+class DecoderOutput:
+    color: Float[Tensor, "batch view 3 height width"]
+    depth: Float[Tensor, "batch view height width"]
+
+
+T = TypeVar("T")
+
+
+class Decoder(nn.Module, ABC, Generic[T]):
+    cfg: T
+
+    def __init__(self, cfg: T) -> None:
+        super().__init__()
+        self.cfg = cfg
+
+    @abstractmethod
+    def forward(
+        self,
+        gaussians: list[Gaussians],
+        extrinsics: Float[Tensor, "batch view 4 4"],
+        intrinsics: Float[Tensor, "batch view 3 3"],
+        near: Float[Tensor, "batch view"],
+        image_shape: tuple[int, int],
+        cam_rot_delta: Float[Tensor, "batch view 3"] | None = None,
+        cam_trans_delta: Float[Tensor, "batch view 3"] | None = None,
+    ) -> DecoderOutput:
+        pass

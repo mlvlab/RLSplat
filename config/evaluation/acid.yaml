@@ -1,0 +1,20 @@
+# @package _global_
+#
+# ACID test split (zero-shot from RE10K); ACID shares the RE10K data format.
+# Two context views unless overridden.
+defaults:
+  - /dataset@_group_.re10k: re10k
+  - override /dataset/view_sampler@dataset.re10k.view_sampler: evaluation
+  - _self_
+
+mode: test
+
+wandb:
+  name: rlsplat_acid_evaluation
+
+dataset:
+  re10k:
+    roots: [datasets/acid]
+    view_sampler:
+      index_path: assets/evaluation_index_acid.json
+      num_context_views: 2
