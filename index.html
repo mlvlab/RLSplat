@@ -280,7 +280,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
     </div>
     <p class="readout" id="readout" aria-live="polite"></p>
   </div>
-  <p class="cap">Peak memory and latency are measured on one RTX 3090 with 8 input views, from images to Gaussians, averaged over 20 ACID scenes. F⁴Splat cost is measured with its public checkpoint. Under an 8 GB memory cap, F⁴Splat runs out of memory at every budget. PSNR is for this view, without test-time pose optimization.</p>
+  <p class="cap">Cost is measured on one RTX 3090 with 8 input views. PSNR is without test-time pose optimization.</p>
   <p class="note">Earlier methods predict a dense set of Gaussians and prune it, so they pay the full price at any budget. RLSplat generates only what you ask for, and each Gaussian attends only to its neighbors, so cost grows linearly with the budget.</p>
   <div class="film" id="film-sweep">
     <div class="fhead">
@@ -305,7 +305,6 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
         <div class="ours"><span>RLSplat</span><b id="sw-ours"></b><i id="sw-bar"></i></div>
       </div>
     </div>
-    <p class="cap">Every method gets the same budget and the same 8 input images at each step. PSNR is over the whole camera path at the current budget, without test-time pose optimization. Bars show peak memory. Costs between measured budgets are interpolated.</p>
   </div>
 </section>
 
@@ -350,14 +349,12 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
       </div>
     </div>
     <div class="mgrid" id="mgrid"></div>
-    <p class="cap">The policy's share of an 8K budget for each region, relative to an even split, from 0.25× to 4×. Objects and edges get the budget. Blank walls, water and sky get far less.</p>
   </div>
   <details class="pipe">
     <summary>See the full pipeline</summary>
     <figure class="paperfig" style="margin-inline:0">
       <img src="assets/method.png" width="1853" height="597" alt="Overview diagram: context images pass through a geometry backbone to anchor tokens, the Gaussian allocation policy assigns a number of Gaussians to each anchor, and resource-linear decoding spawns and refines Gaussian tokens using hierarchical neighbor search and local cross-attention.">
     </figure>
-    <p class="cap">Overview of RLSplat, from Figure 2 of the paper.</p>
   </details>
 </section>
 
@@ -413,7 +410,6 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
     <figure><svg class="rplot" id="res-a" role="img" aria-label="PSNR against Gaussian budget for RLSplat, F4Splat and EcoSplat"></svg><figcaption>Quality holds as the budget shrinks</figcaption></figure>
     <figure><svg class="rplot" id="res-b" role="img" aria-label="PSNR against peak memory for RLSplat, F4Splat and EcoSplat"></svg><figcaption>Less memory, higher PSNR</figcaption></figure>
   </div>
-  <p class="cap">ACID with 8 input views, zero-shot from RE10K. From Figure 1 of the paper.</p>
 </section>
 
 <style>
