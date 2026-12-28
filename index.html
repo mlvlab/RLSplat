@@ -15,18 +15,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1512'/%3E%3Crect x='6' y='19' width='20' height='5' rx='2.5' fill='%23ffffff' fill-opacity='.18'/%3E%3Crect x='6' y='19' width='8' height='5' rx='2.5' fill='%23b8f259'/%3E%3Ccircle cx='14' cy='12' r='4' fill='%23b8f259'/%3E%3C/svg%3E">
 <style>
 /* Layout idea: the teaser's dark sheet, read in two chapters named after the two meanings of RL; raised panels wherever the visitor measures something. */
-@font-face{font-family:"Instrument Sans";src:url("assets/fonts/instrument-sans-latin-wdth-normal.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Inter";src:url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--paper:#100F0F;--ink:#EDEDE6;--muted:#9C9D96;--line:#292B28;--link:#B8F259;--figure:#F1F4EE;--console:#191D1A;
   --c-ink:#E9EDE4;--c-muted:#93A096;--c-line:rgba(255,255,255,.12);--ours:#B8F259;--base:#A5A8A0;--warn:#FF6B66;
   --panel:#191D1A;--rl:#B8F259;--tagbg:#B8F259;--c-track:rgba(255,255,255,.14);
-  --sans:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif}
+  --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
 /* Light theme: white sheet, pale panels, dark green wherever the accent is text or a line; lime stays on the tags. */
 :root[data-theme="light"]{color-scheme:light;--paper:#FFFFFF;--ink:#131512;--muted:#5D615A;--line:#DFE1D9;--link:#467300;--rl:#5A9400;--figure:#FFFFFF;--panel:#EFF1E9;
   --console:#F1F3EB;--c-ink:#131512;--c-muted:#5D615A;--c-line:rgba(0,0,0,.16);--c-track:rgba(0,0,0,.12);--ours:#447000;--base:#63665F;--warn:#C62B25}
 .rl{color:var(--rl)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+output,dt,dd,svg text,.vbudget,.tag,[id^="sw-"],[id^="q-"],[id^="mem-"],[id^="lat-"],[id^="key-"]{font-variant-numeric:tabular-nums}
 a{color:var(--link);text-underline-offset:.18em}
 img,video{max-width:100%;height:auto;display:block}
 h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font-weight:650;margin:0;text-wrap:balance}
@@ -37,7 +38,9 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 .cap{color:var(--muted);font-size:15px;margin:12px 0 0;max-width:84ch}
 .ctl{display:grid;gap:8px}
 .ctl > span{color:var(--muted);font-size:15px}
-.seg{display:inline-flex;border:1px solid var(--c-line);border-radius:999px;padding:3px;gap:2px;width:max-content;max-width:100%}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--c-line);border-radius:22px;padding:3px;gap:2px;width:fit-content;max-width:100%}
+.ctl{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+.picks{min-width:0;max-width:100%}
 .seg button{background:none;border:0;color:var(--c-muted);font:inherit;font-size:15px;padding:6px 14px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--c-ink);color:var(--console);font-weight:650}
 .seg button:focus-visible{outline:3px solid var(--ours);outline-offset:2px}
@@ -75,7 +78,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 
 <style>
 .hero{padding-block:clamp(20px,4vw,48px) clamp(36px,5vw,64px)}
-.hero h1{font-size:clamp(76px,17vw,208px);font-stretch:75%;font-weight:700;line-height:.9;letter-spacing:-.035em;margin:0 0 0 -.04em;padding-bottom:.07em}
+.hero h1{font-size:clamp(72px,19vw,170px);font-weight:700;line-height:.95;letter-spacing:-.03em;margin:0 0 0 -.04em;padding-bottom:.07em}
 .hero .title{font-size:clamp(21px,2.7vw,32px);line-height:1.22;font-weight:500;letter-spacing:-.01em;margin:12px 0 0;max-width:26ch;text-wrap:balance}
 .means{display:flex;flex-wrap:wrap;gap:18px clamp(28px,6vw,72px);margin:30px 0 0}
 .means a{display:grid;gap:2px;text-decoration:none;color:var(--ink)}
@@ -100,7 +103,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 .screen{background:var(--paper);border-radius:18px;overflow:hidden}
 :root[data-theme="light"] .screen{border:1px solid var(--line)}
 .screen video{width:100%;aspect-ratio:16/9;background:var(--paper)}
-@media (min-width:901px){.hero h1{font-size:clamp(96px,12.5vw,160px)}.hero .title{font-size:clamp(22px,2.2vw,28px)}
+@media (min-width:901px){.hero h1{font-size:clamp(80px,10.6vw,130px)}.hero .title{font-size:clamp(22px,2.2vw,28px)}
   .hero .means{gap:12px 28px;margin-top:22px}.hero .means b{font-size:clamp(19px,2vw,23px)}.hero .means a > span{font-size:15.5px}}
 @media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
 </style>
@@ -115,7 +118,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
   </div>
   </div>
   <div class="screen">
-    <video id="teaser" data-dark="assets/teaser.mp4" data-light="assets/teaser_light.mp4" data-poster-dark="assets/teaser_poster.jpg" data-poster-light="assets/teaser_poster_light.jpg" controls autoplay muted playsinline preload="metadata" aria-label="A one-minute silent overview of RLSplat"></video>
+    <video id="teaser" data-dark="assets/teaser.mp4" data-light="assets/teaser_light.mp4" data-poster-dark="assets/teaser_poster.jpg" data-poster-light="assets/teaser_poster_light.jpg" controls autoplay muted playsinline preload="metadata" aria-label="A silent overview of RLSplat, a little over a minute long"></video>
   </div>
   </div>
   <div class="by">
@@ -133,27 +136,49 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 .summary{font-size:clamp(19px,2vw,23px);line-height:1.5;max-width:58ch;margin:0 0 clamp(24px,3.5vw,40px)}
 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin:0 0 clamp(48px,7vw,88px)}
 .keys div{border-top:2px solid var(--rl);padding-top:14px}
-.keys dt{font-size:clamp(46px,6.4vw,80px);font-stretch:75%;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--rl)}
+.keys dt{font-size:clamp(46px,6.4vw,80px);font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--rl)}
 .keys dd{margin:8px 0 0;color:var(--muted);font-size:16px;max-width:28ch}
 @media (max-width:560px){.keys{grid-template-columns:1fr}}
 </style>
 <section class="wrap" aria-label="Summary">
   <p class="summary">Budget-controllable feed-forward 3DGS lets you choose how many Gaussians a scene gets, yet inference has cost the same whatever you chose. RLSplat generates only the Gaussians you ask for, so latency and peak memory fall linearly with the budget.</p>
-  <dl class="keys">
-    <div><dt id="key-mem">7.8×</dt><dd>less peak memory than F⁴Splat at an 8K budget</dd></div>
-    <div><dt id="key-lat">3.8×</dt><dd>lower latency than F⁴Splat at an 8K budget</dd></div>
-    <div><dt id="key-n">64×</dt><dd>fewer Gaussians than SPFSplat, at a higher PSNR</dd></div>
-  </dl>
 </section>
 
 <style>
 .chap{padding-block:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
-.chap h2{font-size:clamp(44px,8.4vw,104px);font-stretch:75%;font-weight:700;line-height:.95;letter-spacing:-.03em}
+.chap h2{font-size:clamp(40px,7.4vw,92px);font-weight:700;line-height:.95;letter-spacing:-.03em}
 .chap p{margin:10px 0 0;color:var(--muted);font-size:clamp(19px,2.2vw,26px)}
 .chap + style + .sec{border-top:0;padding-top:clamp(28px,4vw,44px)}
 #quality{border-top:0;padding-top:0}
 .sec h3.t{font-size:clamp(24px,2.8vw,32px);line-height:1.15;letter-spacing:-.012em;font-weight:650;margin:0;text-wrap:balance}
 .note{max-width:66ch;margin:22px 0 0}
+.film{margin:clamp(36px,5vw,56px) 0 0}
+.fhead{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.fhead h3{font-size:clamp(21px,2.3vw,26px);line-height:1.2;font-weight:650;letter-spacing:-.01em;margin:0}
+.fhead p{margin:6px 0 0;color:var(--muted);max-width:52ch;font-size:16px}
+.fhead .picks{display:flex;flex-wrap:wrap;gap:14px 24px}
+.vwrap{position:relative;border-radius:14px;overflow:hidden;background:#0b0d0c}
+.vwrap video{display:block;width:100%;height:auto}
+.vwrap .tag{left:calc(var(--i) * 100% / var(--n) + 10px)}
+.vbudget{position:absolute;right:12px;bottom:8px;font-size:clamp(30px,5vw,58px);font-weight:700;line-height:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.vscroll{overflow-x:auto;border-radius:14px}
+.vscroll .vwrap{min-width:680px}
+.film .console{gap:14px;padding:clamp(12px,2vw,20px)}
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.steps button{background:none;border:0;border-top:4px solid var(--c-track);color:var(--c-muted);font:inherit;font-size:13.5px;padding:7px 0 2px;cursor:pointer;min-width:0}
+.steps button.done{border-top-color:color-mix(in srgb,var(--ours) 45%,var(--c-track))}
+.steps button[aria-pressed="true"]{border-top-color:var(--ours);color:var(--c-ink);font-weight:700}
+.steps button:focus-visible{outline:3px solid var(--ours);outline-offset:2px}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:10px clamp(14px,3vw,32px)}
+.live div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 10px}
+.live span{color:var(--c-muted);font-size:14.5px}
+.live b{font-size:clamp(16px,1.9vw,21px);font-weight:700}
+.live i{grid-column:1/-1;height:10px;border-radius:5px;background:var(--c-track);overflow:hidden;display:block}
+.live i::after{content:"";display:block;height:100%;width:var(--w,100%);border-radius:5px;background:var(--base);transition:width .3s ease}
+.live .ours b{color:var(--ours)}
+.live .ours i::after{background:var(--ours)}
+.live .base b{color:var(--base)}
+@media (max-width:640px){.steps button{font-size:11px}.steps button:nth-child(even){font-size:0}.vwrap .tag{font-size:11px;padding:3px 6px;top:6px;left:calc(var(--i) * 100% / var(--n) + 5px)}.vwrap .tag small{display:none}.live{grid-template-columns:1fr}}
 .loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin:26px 0 0;padding:0;list-style:none;max-width:860px}
 .loop li{position:relative;background:var(--panel);border-radius:12px;padding:14px 16px;text-align:center;font-weight:600}
 .loop li + li::before{content:"";position:absolute;left:-34px;top:50%;width:22px;height:2px;background:var(--muted)}
@@ -173,7 +198,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 .console{background:var(--console);color:var(--c-ink);border-radius:22px;padding:clamp(18px,3vw,32px);display:grid;gap:clamp(18px,2.4vw,28px)}
 .c-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 24px}
 .c-top label{color:var(--c-muted)}
-.c-top output{font-size:clamp(36px,5vw,56px);font-weight:700;font-stretch:80%;line-height:1;min-width:3.2ch;text-align:right}
+.c-top output{font-size:clamp(36px,5vw,56px);font-weight:700;line-height:1;min-width:3.2ch;text-align:right}
 .slide{min-width:0}
 .rng{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:transparent;cursor:pointer;display:block}
 .rng::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--c-ink) var(--fill,50%),var(--c-track) var(--fill,50%))}
@@ -218,29 +243,31 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 </style>
 <section class="wrap sec" id="budget">
   <h3 class="t">Set the budget and the cost follows</h3>
-  <p class="lede">Drag the slider. RLSplat's memory and time move with the budget. The baseline's stay where they are at any Gaussian budget.</p>
+  <p class="lede">Drag the slider. RLSplat's memory and time follow the budget. The baseline's do not.</p>
   <div class="console">
     <div class="c-top">
       <label for="budget-range">Gaussian budget</label>
       <div class="slide">
-        <input class="rng" type="range" id="budget-range" min="0" max="2" step="1" value="0" aria-describedby="readout">
+        <input class="rng" type="range" id="budget-range" min="0" max="4" step="1" value="1" aria-describedby="readout">
         <div class="stops" id="budget-stops"></div>
       </div>
       <output id="budget-out" for="budget-range">8K</output>
     </div>
     <div class="c-main">
       <figure class="tile base">
-        <div class="pic"><img id="img-base" src="assets/budget/f4_8k.jpg" width="640" height="640" alt="Novel view of a staircase rendered by the F4Splat baseline at the selected budget"><span class="tag">Baseline <small>(F⁴Splat)</small></span></div>
+        <div class="pic"><img id="img-base" src="assets/budget/st_f4_8k.jpg" width="640" height="640" alt="Novel view of a staircase rendered by the F4Splat baseline at the selected budget"><span class="tag">Baseline <small>(F⁴Splat)</small></span></div>
         <div class="meter">
-          <div><span>Peak memory</span><b id="mem-base">10.1 GB</b><i id="memb-base"></i></div>
-          <div><span>Latency</span><b id="lat-base">0.87 s</b><i id="latb-base"></i></div>
+          <div><span>Peak memory</span><b id="mem-base">10.2 GB</b><i id="memb-base"></i></div>
+          <div><span>Latency</span><b id="lat-base">1.05 s</b><i id="latb-base"></i></div>
+          <div><span>PSNR of this view</span><b id="q-base"></b></div>
         </div>
       </figure>
       <figure class="tile ours">
-        <div class="pic"><img id="img-ours" src="assets/budget/rl_8k.jpg" width="640" height="640" alt="The same view rendered by RLSplat at the selected budget"><span class="tag ours">RLSplat</span></div>
+        <div class="pic"><img id="img-ours" src="assets/budget/st_rl_8k.jpg" width="640" height="640" alt="The same view rendered by RLSplat at the selected budget"><span class="tag ours">RLSplat</span></div>
         <div class="meter">
-          <div><span>Peak memory</span><b id="mem-ours">1.3 GB</b><i id="memb-ours"></i></div>
-          <div><span>Latency</span><b id="lat-ours">0.23 s</b><i id="latb-ours"></i></div>
+          <div><span>Peak memory</span><b id="mem-ours">1.7 GB</b><i id="memb-ours"></i></div>
+          <div><span>Latency</span><b id="lat-ours">0.27 s</b><i id="latb-ours"></i></div>
+          <div><span>PSNR of this view</span><b id="q-ours"></b></div>
         </div>
       </figure>
       <div class="plot">
@@ -253,8 +280,33 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
     </div>
     <p class="readout" id="readout" aria-live="polite"></p>
   </div>
-  <p class="cap">Same RE10K scene and the same budget for both methods. Peak memory and latency are measured on one RTX A6000 on ACID, excluding data loading, pose alignment and rendering.</p>
-  <p class="note">Earlier methods predict a dense set of Gaussians and prune it, so they pay the full price at any budget. RLSplat generates only what you ask for. Each Gaussian is refined by attending only to its neighbors, found with a hierarchical search that is 27× faster than an exact one, so decoding cost grows linearly with the number of Gaussians.</p>
+  <p class="cap">Peak memory and latency are measured on one RTX 3090 with 8 input views, from images to Gaussians, averaged over 20 ACID scenes. F⁴Splat cost is measured with its public checkpoint. Under an 8 GB memory cap, F⁴Splat runs out of memory at every budget. PSNR is for this view, without test-time pose optimization.</p>
+  <p class="note">Earlier methods predict a dense set of Gaussians and prune it, so they pay the full price at any budget. RLSplat generates only what you ask for, and each Gaussian attends only to its neighbors, so cost grows linearly with the budget.</p>
+  <div class="film" id="film-sweep">
+    <div class="fhead">
+      <div>
+        <h3>Watch the budget rise</h3>
+        <p>The budget climbs from 2K to 64K and back along the camera path of the source video.</p>
+      </div>
+      <div class="picks">
+        <div class="ctl"><span id="lbl-sw-scene">Scene</span><div class="seg paper" role="group" aria-labelledby="lbl-sw-scene" data-film="sweep" data-pick="scene"></div></div>
+        <div class="ctl"><span id="lbl-sw-view">Show</span><div class="seg paper" role="group" aria-labelledby="lbl-sw-view" data-film="sweep" data-pick="view"></div></div>
+      </div>
+    </div>
+    <div class="console">
+      <div class="vscroll"><div class="vwrap" style="--n:4">
+        <video id="v-sweep" width="1536" height="384" autoplay loop muted playsinline preload="metadata" aria-label="EcoSplat, F4Splat, RLSplat and the ground-truth video side by side while the Gaussian budget increases"></video>
+        <span class="tag" style="--i:0" id="sw-tag-eco">EcoSplat</span><span class="tag" style="--i:1" id="sw-tag-f4">F⁴Splat</span><span class="tag ours" style="--i:2" id="sw-tag-rl">RLSplat</span><span class="tag" style="--i:3">Ground truth</span>
+        <output class="vbudget" id="sw-budget" for="v-sweep">2K</output>
+      </div></div>
+      <div class="steps" id="sw-steps" role="group" aria-label="Jump to a Gaussian budget"></div>
+      <div class="live">
+        <div class="base"><span>Baseline <small>(F⁴Splat)</small></span><b id="sw-base"></b><i></i></div>
+        <div class="ours"><span>RLSplat</span><b id="sw-ours"></b><i id="sw-bar"></i></div>
+      </div>
+    </div>
+    <p class="cap">Every method gets the same budget and the same 8 input images at each step. PSNR is over the whole camera path at the current budget, without test-time pose optimization. Bars show peak memory. Costs between measured budgets are interpolated.</p>
+  </div>
 </section>
 
 <div class="wrap chap" id="reinforcement-learning">
@@ -283,7 +335,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 </style>
 <section class="wrap sec" id="policy">
   <h3 class="t">A policy decides where the budget goes</h3>
-  <p class="lede">A learned policy splits the budget across local regions of the scene, so exactly the requested number of Gaussians is generated. The split is discrete and has no gradient, so the policy is trained with GSPO, a reinforcement learning method, with rendering quality as the reward.</p>
+  <p class="lede">A learned policy splits the budget across regions of the scene. The split is discrete, so the policy is trained with reinforcement learning (GSPO), with rendering quality as the reward.</p>
   <div class="loopwrap">
     <ol class="loop" aria-label="Training loop"><li>Policy splits the budget</li><li>Render the scene</li><li>Reward: image quality</li></ol>
     <div class="back"><span>GSPO update</span></div>
@@ -298,7 +350,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
       </div>
     </div>
     <div class="mgrid" id="mgrid"></div>
-    <p class="cap">Relative to an even split, from 0.25× to 4×. The bed, the facades and the houses get the budget. Blank walls, water and sky get far less. From Figures 8 to 10 of the paper.</p>
+    <p class="cap">The policy's share of an 8K budget for each region, relative to an even split, from 0.25× to 4×. Objects and edges get the budget. Blank walls, water and sky get far less.</p>
   </div>
   <details class="pipe">
     <summary>See the full pipeline</summary>
@@ -337,90 +389,31 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 .srow.dim{opacity:.55}
 @media (max-width:820px){.cmpgrid{grid-template-columns:1fr}}
 </style>
-<section class="wrap sec" id="quality">
-  <h3 class="t">Same 8K Gaussians, sharper detail</h3>
-  <p class="lede">Every method gets the same 8,192 Gaussians for this scene. What differs is where they go. Drag across the image to compare.</p>
-  <div class="cmpgrid">
-    <div class="cmp" id="cmp">
-      <img id="cmp-right" src="assets/compare/rl.jpg" alt="RLSplat result" width="880" height="880">
-      <img id="cmp-left" class="left" src="assets/compare/f4.jpg" alt="Baseline result" width="880" height="880">
-      <span class="tag" id="cmp-tag">F⁴Splat</span><span class="tag ours r">RLSplat</span>
-      <div class="bar" aria-hidden="true"></div>
-      <input type="range" id="cmp-range" min="0" max="100" value="50" aria-label="Position of the divider between the baseline and RLSplat">
-    </div>
-    <div class="side">
-      <div class="picks">
-        <div class="ctl"><span id="lbl-base">Compare RLSplat with</span>
-          <div class="seg paper" role="group" aria-labelledby="lbl-base">
-            <button type="button" data-base="f4" aria-pressed="true">F⁴Splat</button>
-            <button type="button" data-base="eco" aria-pressed="false">EcoSplat</button>
-            <button type="button" data-base="gt" aria-pressed="false">Ground truth</button>
-          </div>
-        </div>
-        <div class="ctl"><span id="lbl-view">Show</span>
-          <div class="seg paper" role="group" aria-labelledby="lbl-view">
-            <button type="button" data-view="render" aria-pressed="true">Rendered view</button>
-            <button type="button" data-view="alloc" aria-pressed="false">Gaussian centers</button>
-          </div>
-        </div>
-      </div>
-      <div class="split">
-        <h3>Where each method puts its 8,192 Gaussians</h3>
-        <p>Each bar is the whole budget. The filled part lands on the stairs.</p>
-        <div class="srow dim" data-row="eco" style="--w:30.8%">
-          <div class="hd"><b>EcoSplat</b><span><b>2,521</b> on the stairs</span></div>
-          <div class="sbar"><i></i></div>
-          <small>Stairs 17.79 dB, full view 21.82 dB</small>
-        </div>
-        <div class="srow" data-row="f4" style="--w:36.9%">
-          <div class="hd"><b>F⁴Splat</b><span><b>3,026</b> on the stairs</span></div>
-          <div class="sbar"><i></i></div>
-          <small>Stairs 20.00 dB, full view 23.42 dB</small>
-        </div>
-        <div class="srow us" style="--w:65.8%">
-          <div class="hd"><b>RLSplat</b><span><b>5,388</b> on the stairs</span></div>
-          <div class="sbar"><i></i></div>
-          <small>Stairs 23.51 dB, full view 26.51 dB</small>
-        </div>
-      </div>
-      <p class="cap" id="cmp-note" style="margin:0">PSNR, higher is better. From Figure 4 of the paper.</p>
-    </div>
-  </div>
-</section>
 
 <style>
-.rhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:8px}
-.rscroll{overflow-x:auto;margin-inline:-4px;padding-inline:4px}
-#results{display:block;width:100%;min-width:660px;height:auto;overflow:visible}
-@media (max-width:640px){#results{min-width:0}#results text{font-size:15px}}
-#results text{font:500 14px var(--sans);fill:var(--muted)}
-#results .grid{stroke:var(--line);stroke-width:1}
-#results .axis{stroke:var(--muted);stroke-width:1}
-#results .l-rl{stroke:var(--link);stroke-width:3.5;fill:none;stroke-linejoin:round}
-#results .l-f4{stroke:var(--ink);stroke-width:2;fill:none;opacity:.8}
-#results .l-eco{stroke:var(--muted);stroke-width:2;fill:none}
-#results .m-rl{fill:var(--link)}
-#results .m-f4{fill:var(--ink);opacity:.85}
-#results .m-eco{fill:var(--muted)}
-#results .m-fix{fill:var(--paper);stroke:var(--ink);stroke-width:2}
-#results .t-rl{fill:var(--link);font-weight:700;font-size:16px}
-#results .t-ink{fill:var(--ink);font-weight:600}
-#results .note{stroke:var(--link);stroke-width:2;stroke-dasharray:6 5;fill:none}
-#results .t-note{fill:var(--link);font-weight:700;font-size:17px;paint-order:stroke;stroke:var(--paper);stroke-width:7px;stroke-linejoin:round}
-.say{font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:62ch;margin:18px 0 0;text-wrap:pretty}
-.say b{color:var(--link);font-weight:650}
+.rgrid{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}.rgrid figure{margin:0}.rgrid figcaption{margin-top:6px;font-weight:650;font-size:17px;text-align:center}
+@media (max-width:820px){.rgrid{grid-template-columns:1fr}}
+.rplot{display:block;width:100%;height:auto;overflow:visible}
+.rplot text{font:500 14px var(--sans);fill:var(--muted)}
+.rplot .grid{stroke:var(--line);stroke-width:1}
+.rplot .axis{stroke:var(--muted);stroke-width:1}
+.rplot .l-rl{stroke:var(--link);stroke-width:3.5;fill:none;stroke-linejoin:round}
+.rplot .l-f4{stroke:var(--ink);stroke-width:2;fill:none;opacity:.8}
+.rplot .l-eco{stroke:var(--muted);stroke-width:2;fill:none}
+.rplot .m-rl{fill:var(--link)}
+.rplot .m-f4{fill:var(--ink);opacity:.85}
+.rplot .m-eco{fill:var(--muted)}
+.rplot .m-fix{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.rplot .t-rl{fill:var(--link);font-weight:700;font-size:16px}
+.rplot .t-ink{fill:var(--ink);font-weight:600}
 </style>
 <section class="wrap sec" id="fewer">
-  <h2>Better quality from a fraction of the Gaussians</h2>
-  <p class="lede">Models that output one Gaussian per pixel or voxel produce hundreds of thousands of them. RLSplat scores higher with tens of thousands.</p>
-  <div class="rhead">
-    <div class="ctl"><span id="lbl-views">Input views</span>
-      <div class="seg paper" id="views-pick" role="group" aria-labelledby="lbl-views"></div>
-    </div>
+  <h2>Higher quality at every budget, with less memory</h2>
+  <div class="rgrid">
+    <figure><svg class="rplot" id="res-a" role="img" aria-label="PSNR against Gaussian budget for RLSplat, F4Splat and EcoSplat"></svg><figcaption>Quality holds as the budget shrinks</figcaption></figure>
+    <figure><svg class="rplot" id="res-b" role="img" aria-label="PSNR against peak memory for RLSplat, F4Splat and EcoSplat"></svg><figcaption>Less memory, higher PSNR</figcaption></figure>
   </div>
-  <div class="rscroll"><svg id="results" viewBox="0 0 860 430" role="img" aria-label="PSNR against number of Gaussians for six methods"></svg></div>
-  <p class="say" id="say" aria-live="polite"></p>
-  <p class="cap">ACID, zero-shot from RE10K, at 256 × 256. EcoSplat, F⁴Splat and RLSplat take a budget and are plotted at 1K, 2K and 4K Gaussians per input view. NoPoSplat, SPFSplat and AnySplat output a number fixed by the input. 1K is 1,024. From Tables 1 and 2 of the paper.</p>
+  <p class="cap">ACID with 8 input views, zero-shot from RE10K. From Figure 1 of the paper.</p>
 </section>
 
 <style>
@@ -455,24 +448,31 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.015em;font
 // Page data. Replace the cost measurements with the exact values from your logs.
 // To add a slider stop, add its two renders to assets/budget/ and one line to STOPS.
 // ---------------------------------------------------------------------------
-const BASELINE = { name: "F⁴Splat", mem: 10.1, lat: 0.87 };          // GB, seconds
+// PSNR in dB of each film against the real video, over its whole camera path (no test-time pose optimization).
+// sweep: per scene and method (eco, f4, rl), one value per SWEEP budget.
+const QUAL = {"sweep": {"bar": {"eco": [8.6, 10.0, 11.2, 13.1, 15.4, 18.4, 20.1, 22.1, 22.7, 23.1, 23.2], "f4": [20.1, 20.6, 21.2, 21.9, 22.4, 23.0, 23.3, 23.5, 23.6, 23.7, 23.8], "rl": [22.4, 23.5, 23.9, 24.4, 24.6, 24.9, 24.9, 25.0, 25.0, 25.0, 25.0]}, "bath": {"eco": [9.6, 11.8, 13.4, 16.1, 18.4, 22.5, 24.9, 27.1, 27.9, 28.6, 29.0], "f4": [24.6, 24.9, 25.2, 25.5, 25.7, 26.0, 26.2, 26.4, 26.4, 26.5, 26.6], "rl": [26.7, 27.9, 28.3, 28.8, 29.0, 29.2, 29.3, 29.4, 29.4, 29.4, 29.4]}, "laundry": {"eco": [11.5, 13.4, 14.7, 17.1, 18.8, 22.2, 24.4, 27.3, 28.5, 29.5, 29.8], "f4": [25.5, 26.1, 26.6, 26.7, 26.9, 27.1, 27.2, 27.3, 27.3, 27.3, 27.3], "rl": [29.2, 30.0, 30.5, 30.9, 31.1, 31.4, 31.3, 31.4, 31.5, 31.5, 31.4]}, "redwall": {"eco": [9.9, 12.3, 14.3, 17.6, 20.0, 23.3, 25.4, 27.0, 27.4, 27.6, 27.8], "f4": [25.0, 25.8, 25.8, 26.1, 26.7, 26.9, 27.0, 27.1, 27.1, 27.2, 27.4], "rl": [28.4, 29.1, 29.4, 29.9, 29.9, 30.1, 30.1, 30.2, 30.2, 30.3, 30.3]}, "ovens": {"eco": [14.7, 15.7, 16.5, 17.7, 18.5, 19.3, 19.6, 19.8, 19.9, 19.9, 19.9], "f4": [21.0, 21.3, 21.7, 22.2, 22.5, 22.9, 23.0, 23.2, 23.3, 23.4, 23.4], "rl": [22.6, 23.0, 23.3, 23.5, 23.6, 23.7, 23.7, 23.7, 23.7, 23.7, 23.7]}, "coast": {"eco": [10.1, 11.3, 12.4, 14.0, 15.4, 17.5, 18.8, 20.4, 20.8, 21.2, 21.7], "f4": [23.2, 23.4, 23.5, 23.6, 23.6, 23.7, 23.8, 23.8, 23.8, 23.9, 23.9], "rl": [26.0, 26.5, 27.0, 27.2, 27.1, 27.1, 27.1, 27.0, 26.9, 27.0, 27.1]}, "shore": {"eco": [17.2, 18.5, 19.8, 22.5, 25.1, 28.6, 30.1, 31.1, 31.6, 32.2, 32.5], "f4": [27.7, 28.5, 28.9, 29.2, 29.3, 29.4, 29.5, 29.5, 29.5, 29.7, 29.8], "rl": [30.5, 31.0, 31.2, 31.5, 31.5, 31.5, 31.5, 31.4, 31.4, 31.4, 31.4]}}};
+const dB = (v) => (v == null ? "" : v.toFixed(1) + " dB");
+const SLIDER_PSNR = { f4: [21.48, 22.29, 22.70, 22.85, 22.85], rl: [22.35, 23.01, 23.25, 23.31, 23.24] };   // this view, per slider stop
+const QUAL_BUDGETS = [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64];
+const BASELINE = { name: "F⁴Splat", mem: 10.2, lat: 1.05 };          // GB, seconds
 const CURVE = [                                                       // RLSplat, measured points
-  { b: 2,  mem: 1.05, lat: 0.21 },
-  { b: 8,  mem: 1.3,  lat: 0.23 },
-  { b: 16, mem: 2.0,  lat: 0.24 },
-  { b: 32, mem: 3.3,  lat: 0.27 },
-  { b: 64, mem: 6.0,  lat: 0.33 },
+  { b: 2,  mem: 1.27, lat: 0.25 },
+  { b: 8,  mem: 1.69, lat: 0.26 },
+  { b: 16, mem: 2.36, lat: 0.28 },
+  { b: 32, mem: 3.70, lat: 0.30 },
+  { b: 64, mem: 6.38, lat: 0.35 },
 ];
 const STOPS = [                                                       // budgets that have renders
-  { b: 8,  base: "assets/budget/f4_8k.jpg",  ours: "assets/budget/rl_8k.jpg"  },
-  { b: 32, base: "assets/budget/f4_32k.jpg", ours: "assets/budget/rl_32k.jpg" },
-  { b: 64, base: "assets/budget/f4_64k.jpg", ours: "assets/budget/rl_64k.jpg" },
+  { b: 2,  base: "assets/budget/st_f4_2k.jpg",  ours: "assets/budget/st_rl_2k.jpg"  },
+  { b: 8,  base: "assets/budget/st_f4_8k.jpg",  ours: "assets/budget/st_rl_8k.jpg"  },
+  { b: 16, base: "assets/budget/st_f4_16k.jpg", ours: "assets/budget/st_rl_16k.jpg" },
+  { b: 32, base: "assets/budget/st_f4_32k.jpg", ours: "assets/budget/st_rl_32k.jpg" },
+  { b: 64, base: "assets/budget/st_f4_64k.jpg", ours: "assets/budget/st_rl_64k.jpg" },
 ];
 // Tables 1 and 2 of the paper: [method, input views, Gaussians in K, PSNR in dB].
 // "budget" are the budget-controllable methods, "fixed" the fixed-output ones,
 // "pair" the RLSplat rows that Table 2 sets against the fixed-output methods.
-const RESULTS = {"budget":[["EcoSplat",8,32,23.29],["EcoSplat",16,64,23.86],["EcoSplat",24,96,23.81],["F4Splat",8,32,24.5],["F4Splat",16,64,25.09],["F4Splat",24,96,25.31],["RLSplat",8,32,25.24],["RLSplat",16,64,25.75],["RLSplat",24,96,25.94],["EcoSplat",8,16,21.63],["EcoSplat",16,32,22.63],["EcoSplat",24,48,22.73],["F4Splat",8,16,24.12],["F4Splat",16,32,24.72],["F4Splat",24,48,24.95],["RLSplat",8,16,25.11],["RLSplat",16,32,25.63],["RLSplat",24,48,25.82],["EcoSplat",8,8,18.99],["EcoSplat",16,16,20.03],["EcoSplat",24,24,20.28],["F4Splat",8,8,23.61],["F4Splat",16,16,24.21],["F4Splat",24,24,24.45],["RLSplat",8,8,24.82],["RLSplat",16,16,25.38],["RLSplat",24,24,25.58]],"fixed":[["NoPoSplat",8,512,22.84],["NoPoSplat",16,1024,22.14],["NoPoSplat",24,1536,21.78],["SPFSplat",8,512,24.89],["SPFSplat",16,1024,25.07],["SPFSplat",24,1536,25.0],["AnySplat",8,470,23.3],["AnySplat",16,885,23.88],["AnySplat",24,1259,24.04]],"pair":[["RLSplat",8,32,25.24],["RLSplat",16,32,25.63],["RLSplat",24,24,25.58]]};
-const MAPS = 6;
+const MAPS = 12;
 
 const $ = (id) => document.getElementById(id);
 const fmtMem = (v) => v.toFixed(1) + " GB";
@@ -494,7 +494,7 @@ STOPS.forEach((s, i) => {
 function drawPlot(active) {
   const W = 440, H = 330, L = 46, R = 18, T = 26, B = 40;
   const isMem = metric === "mem";
-  const ymax = isMem ? 12 : 1, yticks = isMem ? [0, 4, 8, 12] : [0, 0.25, 0.5, 0.75, 1];
+  const ymax = isMem ? 12 : 1.25, yticks = isMem ? [0, 4, 8, 12] : [0, 0.25, 0.5, 0.75, 1, 1.25];
   const x = (b) => L + (W - L - R) * b / 64;
   const y = (v) => H - B - (H - T - B) * v / ymax;
   const val = (p) => (isMem ? p.mem : p.lat);
@@ -517,7 +517,7 @@ function drawPlot(active) {
     const ax = x(a.b), ay = y(val(a)), right = a.b < 40;
     s += `<line class="grid" x1="${ax}" x2="${ax}" y1="${ay}" y2="${H - B}" style="stroke:var(--ours);stroke-opacity:.45"/>`;
     s += `<circle class="now" cx="${ax}" cy="${ay}" r="8"/>`;
-    s += `<text class="lo" x="${ax + (right ? 12 : -12)}" y="${ay - 18}" text-anchor="${right ? "start" : "end"}">RLSplat: ${isMem ? fmtMem(val(a)) : fmtLat(val(a))}</text>`;
+    s += `<text class="lo" x="${ax + (right ? 12 : -12)}" y="${ay + (right ? 26 : -18)}" text-anchor="${right ? "start" : "end"}">RLSplat: ${isMem ? fmtMem(val(a)) : fmtLat(val(a))}</text>`;
   }
   $("plot").innerHTML = s;
 }
@@ -530,6 +530,8 @@ function renderBudget() {
   $("img-base").src = stop.base; $("img-ours").src = stop.ours;
   $("mem-base").textContent = fmtMem(BASELINE.mem); $("lat-base").textContent = fmtLat(BASELINE.lat);
   $("mem-ours").textContent = fmtMem(p.mem); $("lat-ours").textContent = fmtLat(p.lat);
+  const q = SLIDER_PSNR, qi = i;
+  $("q-base").textContent = q ? dB(q.f4[qi]) : ""; $("q-ours").textContent = q ? dB(q.rl[qi]) : "";
   $("memb-ours").style.setProperty("--w", (p.mem / BASELINE.mem) * 100 + "%");
   $("latb-ours").style.setProperty("--w", (p.lat / BASELINE.lat) * 100 + "%");
   $("readout").innerHTML = `At <b>${stop.b}K Gaussians</b>, RLSplat peaks at <b>${fmtMem(p.mem)}</b> and takes <b>${fmtLat(p.lat)}</b>. ` +
@@ -542,93 +544,117 @@ range.addEventListener("input", renderBudget);
   drawPlot(STOPS[+range.value].b);
 }));
 renderBudget();
-$("key-mem").textContent = (BASELINE.mem / point(8).mem).toFixed(1) + "×";
-$("key-lat").textContent = (BASELINE.lat / point(8).lat).toFixed(1) + "×";
 
-// ---- same-budget comparison ------------------------------------------------
-const cmp = { base: "f4", view: "render" };
-const NAMES = { f4: "F⁴Splat", eco: "EcoSplat", gt: "Ground truth" };
-function renderCompare() {
-  const alloc = cmp.view === "alloc";
-  const leftKey = cmp.base === "gt" ? "gt" : cmp.base + (alloc ? "_alloc" : "");
-  $("cmp-left").src = "assets/compare/" + leftKey + ".jpg";
-  $("cmp-right").src = "assets/compare/rl" + (alloc ? "_alloc" : "") + ".jpg";
-  $("cmp-tag").textContent = NAMES[cmp.base];
-  document.querySelectorAll("[data-base]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.base === cmp.base));
-  document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === cmp.view));
-  document.querySelectorAll("[data-row]").forEach((r) => r.classList.toggle("dim", r.dataset.row !== cmp.base && cmp.base !== "gt"));
-  $("cmp-note").textContent = (alloc ? "Red dots are Gaussian centers in the stair region. " : "") + "PSNR, higher is better. From Figure 4 of the paper.";
+// ---- films: dense budget sweep and same-budget comparison ---------------------
+// Videos live in assets/video/<scene>_sweep[_pts].mp4.
+const SWEEP_SCENES = [["bar", "Home bar"], ["bath", "Bathroom"], ["laundry", "Laundry"], ["redwall", "Red wall"], ["ovens", "Double oven"], ["coast", "Coast"], ["shore", "Rocky shore"]].map(([id, label]) => ({ id, label }));   // the sweep has its own scenes
+const scenesOf = () => SWEEP_SCENES;
+const FILM_VIEWS = [["", "Rendered view"], ["_pts", "Gaussian centers"]];
+const SWEEP = { budgets: [2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64], step: 1 };       // seconds of video per budget
+const film = { sweep: { scene: 0, view: "" } };
+const costAt = (b, k) => {                                                          // linear between measured points
+  let i = CURVE.findIndex((p) => p.b >= b); if (i <= 0) return CURVE[Math.max(i, 0)][k];
+  const p0 = CURVE[i - 1], p1 = CURVE[i]; return p0[k] + (p1[k] - p0[k]) * (b - p0.b) / (p1.b - p0.b);
+};
+function filmSrc(which) {
+  const st = film[which];
+  const id = scenesOf(which)[st.scene].id;
+  return `assets/video/${id}_${which === "sweep" ? "sweep" : "cmp_" + st.budget + "k"}${st.view}`;
 }
-document.querySelectorAll("[data-base]").forEach((b) => b.addEventListener("click", () => { cmp.base = b.dataset.base; renderCompare(); }));
-document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => { cmp.view = b.dataset.view; renderCompare(); }));
-$("cmp-range").addEventListener("input", (e) => $("cmp").style.setProperty("--pos", e.target.value + "%"));
-renderCompare();
-
-// ---- quality against number of Gaussians ------------------------------------
-let views = 24;
-const NARROW = matchMedia("(max-width:640px)");
-NARROW.addEventListener("change", () => drawResults());
-const kLabel = (k) => (k >= 1024 ? (k / 1024) + "M" : k + "K");
-const kWords = (k) => k.toLocaleString("en-US") + "K";
-function drawResults() {
-  const narrow = NARROW.matches, W = narrow ? 460 : 860, H = narrow ? 470 : 430, L = narrow ? 40 : 56, R = narrow ? 16 : 28, T = 40, B = 54, X0 = 3, X1 = 11, Y0 = 18, Y1 = 27;
-  $("results").setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const x = (k) => L + (W - L - R) * (Math.log2(k) - X0) / (X1 - X0);
-  const y = (p) => H - B - (H - T - B) * (p - Y0) / (Y1 - Y0);
-  const rows = (set, m) => RESULTS[set].filter((r) => r[1] === views && (!m || r[0] === m)).sort((a, b) => a[2] - b[2]);
-  let s = "";
-  for (let p = Y0; p <= 26; p += 2) {
-    s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}"/><text x="${L - 10}" y="${y(p) + 5}" text-anchor="end">${p}</text>`;
-  }
-  s += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`;
-  for (let e = X0; e <= X1; e++) {
-    const k = 2 ** e;
-    s += `<line class="axis" x1="${x(k)}" x2="${x(k)}" y1="${H - B}" y2="${H - B + 6}"/>`;
-    if (!narrow || e % 2) s += `<text x="${x(k)}" y="${H - B + 24}" text-anchor="middle">${kLabel(k)}</text>`;
-  }
-  s += `<text x="${narrow ? 4 : L - 44}" y="${T - 18}">PSNR in dB, higher is better</text>`;
-  s += `<text x="${W - R}" y="${H - 6}" text-anchor="end">Gaussians in the scene, log scale</text>`;
-  const shape = (cls, cx, cy, tip) => {
-    const t = `<title>${tip}</title>`;
-    if (cls === "m-rl") return `<circle class="${cls}" cx="${cx}" cy="${cy}" r="7">${t}</circle>`;
-    if (cls === "m-f4") return `<rect class="${cls}" x="${cx - 5.5}" y="${cy - 5.5}" width="11" height="11">${t}</rect>`;
-    if (cls === "m-eco") return `<path class="${cls}" d="M${cx} ${cy - 7}L${cx + 7} ${cy + 5.5}L${cx - 7} ${cy + 5.5}Z">${t}</path>`;
-    return `<path class="${cls}" d="M${cx} ${cy - 8}L${cx + 8} ${cy}L${cx} ${cy + 8}L${cx - 8} ${cy}Z">${t}</path>`;
+/* Each film is fetched whole and played from memory: seeking (budget steps, keeping the time when the view
+   changes) and looping then work on hosts that cannot serve byte ranges. Falls back to the plain URL. */
+const filmCache = new Map();
+function filmBlob(url) {
+  if (!filmCache.has(url)) filmCache.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => URL.createObjectURL(b)));
+  return filmCache.get(url);
+}
+function loadFilm(which, keepTime) {
+  const v = $("v-" + which), at = keepTime ? v.currentTime : 0, src = filmSrc(which);
+  v.dataset.want = src; v.poster = src + ".jpg"; filmLabels(which);
+  document.querySelectorAll(`[data-film="${which}"] button`).forEach((b) => b.setAttribute("aria-pressed", String(film[which][b.dataset.k]) === b.dataset.v));
+  const start = (url) => {
+    if (v.dataset.want !== src) return;                       // a newer choice was made while this one loaded
+    v.addEventListener("loadedmetadata", () => { if (at > 0 && at < v.duration) v.currentTime = at; v.play().catch(() => {}); }, { once: true });
+    v.src = url;
   };
-  const tip = (r) => `${r[0].replace("F4", "F⁴")}: ${r[3].toFixed(2)} dB with ${kWords(r[2])} Gaussians`;
-  [["EcoSplat", "eco", "EcoSplat", 6], ["F4Splat", "f4", "F⁴Splat", 8], ["RLSplat", "rl", "RLSplat", 5]].forEach(([m, c, label, dy]) => {
-    const pts = rows("budget", m);
-    s += `<polyline class="l-${c}" points="${pts.map((r) => x(r[2]) + "," + y(r[3])).join(" ")}"/>`;
-    pts.forEach((r) => { s += shape("m-" + c, x(r[2]), y(r[3]), tip(r)); });
-    const last = pts[pts.length - 1];
-    s += `<text class="${c === "rl" ? "t-rl" : "t-ink"}" x="${x(last[2]) + 14}" y="${y(last[3]) + dy}">${label}</text>`;
-  });
-  const fixed = rows("fixed");
-  fixed.forEach((r) => {
-    const cx = x(r[2]), cy = y(r[3]), left = W - R - cx < 110;
-    s += shape("m-fix", cx, cy, tip(r));
-    s += `<text class="t-ink" x="${cx + (left ? -14 : 14)}" y="${cy + 5}" text-anchor="${left ? "end" : "start"}">${r[0]}</text>`;
-  });
-  const ours = rows("pair")[0], best = fixed.reduce((a, b) => (b[3] > a[3] ? b : a)), ratio = Math.round(best[2] / ours[2]);
-  const ax = x(ours[2]), ay = y(ours[3]), bx = x(best[2]), by = y(best[3]), ny = y(Y1) + 14;
-  s += `<path class="note" d="M${ax} ${ay - 12}V${ny}H${bx}V${by - 12}"/>`;
-  s += `<text class="t-note" x="${(ax + bx) / 2}" y="${ny + 6}" text-anchor="middle">${ratio}× fewer${narrow ? "" : " Gaussians"}</text>`;
-  if (views === 24) $("key-n").textContent = ratio + "×";
-  $("results").innerHTML = s;
-  $("say").innerHTML = `With ${views} input views, RLSplat reaches <b>${ours[3].toFixed(2)} dB with ${kWords(ours[2])} Gaussians</b>. ` +
-    `${best[0]}, the strongest fixed-output method, gets ${best[3].toFixed(2)} dB with ${kWords(best[2])}.`;
-  [...$("views-pick").children].forEach((b) => b.setAttribute("aria-pressed", +b.dataset.v === views));
+  v.onerror = () => { if (v.dataset.want === src && v.src.startsWith("blob:")) { v.onerror = null; start(src + ".mp4"); } };
+  filmBlob(src + ".mp4").then(start, () => start(src + ".mp4"));
 }
-[8, 16, 24].forEach((v) => {
-  const b = document.createElement("button");
-  b.type = "button"; b.textContent = v; b.dataset.v = v; b.setAttribute("aria-label", v + " input views");
-  b.addEventListener("click", () => { views = v; drawResults(); });
-  $("views-pick").appendChild(b);
+function pick(which, key, options, keepTime) {
+  const box = document.querySelector(`[data-film="${which}"][data-pick="${key}"]`);
+  options.forEach(([value, text]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = text; b.dataset.k = key; b.dataset.v = value;
+    b.addEventListener("click", () => { film[which][key] = key === "view" ? value : +value; loadFilm(which, keepTime); });
+    box.appendChild(b);
+  });
+}
+pick("sweep", "scene", SWEEP_SCENES.map((s, i) => [i, s.label]), false); pick("sweep", "view", FILM_VIEWS, true);
+SWEEP.budgets.forEach((b, i) => {
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.textContent = b + "K"; btn.setAttribute("aria-label", "Jump to " + b + "K Gaussians");
+  btn.addEventListener("click", () => { const v = $("v-sweep"); v.currentTime = i * SWEEP.step + 0.02; v.play().catch(() => {}); });
+  $("sw-steps").appendChild(btn);
 });
-drawResults();
+let sweepStep = -1;
+/* PSNR labels of the comparison and high-resolution films follow the chosen scene and budget. */
+function filmLabels(which) {
+  const st = film[which];
+  sweepStep = -1;
+}
+function sweepTick() {
+  // the film plays the sweep forwards and then backwards (2K -> 64K -> 2K): fold the second half back
+  const up = SWEEP.budgets.length * SWEEP.step, t0 = $("v-sweep").currentTime, t = t0 < up ? t0 : Math.max(0, 2 * up - 2 / 30 - t0);
+  const i = Math.min(SWEEP.budgets.length - 1, Math.floor(t / SWEEP.step));
+  if (i !== sweepStep) {
+    sweepStep = i;
+    const b = SWEEP.budgets[i], mem = costAt(b, "mem");
+    $("sw-budget").textContent = b + "K";
+    const q = QUAL.sweep[SWEEP_SCENES[film.sweep.scene].id];
+    $("sw-base").textContent = `${fmtMem(BASELINE.mem)} · ${fmtLat(BASELINE.lat)}` + (q ? ` · ${dB(q.f4[i])}` : "");
+    $("sw-ours").textContent = `${fmtMem(mem)} · ${fmtLat(costAt(b, "lat"))}` + (q ? ` · ${dB(q.rl[i])}` : "");
+    [["eco", "EcoSplat"], ["f4", "F⁴Splat"], ["rl", "RLSplat"]].forEach(([k, name]) => { $("sw-tag-" + k).innerHTML = name + (q && q[k] ? ` <small>${dB(q[k][i])}</small>` : ""); });
+    $("sw-bar").style.setProperty("--w", (mem / BASELINE.mem) * 100 + "%");
+    [...$("sw-steps").children].forEach((el, k) => { el.setAttribute("aria-pressed", k === i); el.classList.toggle("done", k < i); });
+  }
+  requestAnimationFrame(sweepTick);
+}
+loadFilm("sweep"); sweepTick();
+/* Films only play while on screen. */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.15 });
+  ["v-sweep"].forEach((id) => io.observe($(id)));
+}
+
+// ---- quality against budget and against memory (Figure 1 of the paper) ------
+// ACID, 8 input views. b: total budget in K, p: PSNR in dB, m: peak memory in GB.
+const FIG1 = [
+  { c: "eco", name: "EcoSplat", pts: [[4, 16.8, 5.2], [8, 19.0, 5.2], [16, 21.6, 5.2], [32, 23.3, 5.2], [64, 23.8, 5.2]] },
+  { c: "f4", name: "F⁴Splat", pts: [[4, 23.0, 10.15], [8, 23.6, 10.15], [16, 24.1, 10.15], [32, 24.5, 10.15], [64, 24.8, 10.15]] },
+  { c: "rl", name: "RLSplat", pts: [[4, 24.4, 1.06], [8, 24.9, 1.29], [16, 25.2, 1.95], [32, 25.2, 3.3], [64, 25.2, 5.98]] },
+];
+function drawFig1(id, byMem) {
+  const W = 430, H = 350, L = 44, R = 20, T = 40, B = 46, Y0 = 16, Y1 = 26, X1 = byMem ? 11 : 68;
+  const x = (v) => L + (W - L - R) * v / X1, y = (v) => H - B - (H - T - B) * (v - Y0) / (Y1 - Y0);
+  let s = "";
+  for (let v = 17; v <= 26; v += 3) s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 5}" text-anchor="end">${v}</text>`;
+  s += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`;
+  (byMem ? [2, 4, 6, 8, 10] : [4, 16, 32, 64]).forEach((v) => { s += `<text x="${x(v)}" y="${H - B + 20}" text-anchor="middle">${v}${byMem ? "" : "K"}</text>`; });
+  s += `<text x="${W - R}" y="${H - 4}" text-anchor="end">${byMem ? "Peak memory, GB" : "Gaussian budget"}</text><text x="${L - 36}" y="${T - 22}">PSNR, dB</text>`;
+  FIG1.forEach(({ c, name, pts }) => {
+    const xy = pts.map(([b, p, m]) => [x(byMem ? m : b), y(p), b]);
+    s += `<polyline class="l-${c}" points="${xy.map((q) => q[0] + "," + q[1]).join(" ")}"/>`;
+    xy.forEach(([cx, cy, b], k) => { s += `<circle class="m-${c}" cx="${cx}" cy="${cy}" r="${byMem ? 3 + k * 1.6 : 5}"><title>${name}, ${b}K: ${pts[k][1].toFixed(1)} dB${byMem ? ", " + pts[k][2] + " GB" : ""}</title></circle>`; });
+    const [lx, ly] = xy[xy.length - 1], below = c === "eco" || (c === "f4" && !byMem);
+    s += `<text class="${c === "rl" ? "t-rl" : "t-ink"}" x="${byMem && c !== "rl" ? lx - 14 : lx}" y="${ly + (below ? (c === "f4" ? 30 : 24) : -14)}" text-anchor="end">${name}</text>`;
+  });
+  if (byMem) s += `<text x="${x(1.06) + 8}" y="${y(24.4) + 16}">4K</text><text x="${x(5.98) + 12}" y="${y(25.2) + 5}">64K</text>`;
+  $(id).setAttribute("viewBox", `0 0 ${W} ${H}`); $(id).innerHTML = s;
+}
+drawFig1("res-a", false); drawFig1("res-b", true);
 
 // ---- allocation maps --------------------------------------------------------
-const MAP_ALT = ["bedroom with a bed", "blank wall beside the bed", "white building behind a pool", "dollhouse view of a flat", "houses on a lake shore", "courtyard of a house"];
+const MAP_ALT = ["living room with a TV cabinet", "staircase beside a plain orange wall", "stairwell under a skylight", "hallway with framed pictures", "bedroom with a bed", "boats at a pier seen from above", "rocky island in calm water", "city under a clear sky", "beach below a bluff", "limestone cliffs over a bay", "harbor below mountains", "skyline behind low houses"];
 for (let i = 1; i <= MAPS; i++) {
   const im = document.createElement("img");
   im.width = 306; im.height = 306; im.dataset.i = i;
